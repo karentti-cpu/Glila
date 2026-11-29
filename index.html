@@ -293,6 +293,12 @@ html.big .gear { min-width: 34px; }
   var KIND_OK = { article: 1, video: 1, movie: 1, podcast: 1, show: 1, idea: 1, other: 1 };
   var KIND_EN = { video: 'YouTube channels or videos', podcast: 'podcasts', show: 'TV or radio programs and documentaries', article: 'articles or websites' };
   var SKINDS = ['video', 'movie', 'podcast', 'show', 'article'];
+  // what the search can bring: the kinds above, and book summaries and lectures (videos and podcasts found
+  // by adding "book summary" / "lecture" to the topic)
+  var FKINDS = SKINDS.concat(['learn']);
+  var LEARN_WORDS = { he: ['סיכום ספר', 'הרצאה'], fr: ['résumé livre', 'conférence'], en: ['book summary', 'lecture'] };
+  function learnWords(q) { return LEARN_WORDS[/[\u0590-\u05FF]/.test(q) ? 'he' : (state.ui === 'fr' ? 'fr' : 'en')]; }
+  function asLearn(job) { return Promise.resolve(job).then(function (items) { items.forEach(function (x) { x.learn = true; }); return items; }); }
   var DAYNAMES = {
     he: ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'],
     fr: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
@@ -311,7 +317,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'היום', tab_plan: 'תכנון', tab_suggest: 'הצעות', tab_topics: 'נושאים',
       dayHeader: 'יום {0}', today: 'היום',
       k_article: 'מאמר', k_video: 'סרטון', k_movie: 'סרט', k_podcast: 'פודקאסט', k_show: 'תוכנית', k_idea: 'רעיון לכתיבה', k_other: 'אחר',
-      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים',
+      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', kp_learn: '🎓 סיכומים והרצאות', kLearn: '🎓 סיכום / הרצאה',
       open: 'פתיחה', markDone: 'סימון כבוצע', markAria: 'סימון כבוצע', unmarkAria: 'ביטול סימון',
       emptyAllTitle: 'עוד לא תכננת תוכן',
       emptyAllText: 'מוסיפים נושאים, ואז פריטים לכל יום: מאמר, סרטון, פודקאסט או רעיון לכתיבה. כאן יופיע רק מה שתכננת להיום.',
@@ -389,7 +395,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Aujourd’hui', tab_plan: 'Plan', tab_suggest: 'Idées', tab_topics: 'Sujets',
       dayHeader: '{0}', today: 'Aujourd’hui',
       k_article: 'Article', k_video: 'Vidéo', k_movie: 'Film', k_podcast: 'Podcast', k_show: 'Émission', k_idea: 'Idée d’écriture', k_other: 'Autre',
-      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles',
+      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', kp_learn: '🎓 Résumés et conférences', kLearn: '🎓 résumé / conférence',
       open: 'Ouvrir', markDone: 'Marquer comme fait', markAria: 'Marquer comme fait', unmarkAria: 'Annuler',
       emptyAllTitle: 'Rien de prévu pour l’instant',
       emptyAllText: 'Ajoutez des sujets, puis des éléments pour chaque jour : article, vidéo, podcast ou idée d’écriture. Cet écran n’affiche que ce que vous avez prévu pour aujourd’hui.',
@@ -467,7 +473,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Today', tab_plan: 'Plan', tab_suggest: 'Ideas', tab_topics: 'Topics',
       dayHeader: '{0}', today: 'Today',
       k_article: 'Article', k_video: 'Video', k_movie: 'Movie', k_podcast: 'Podcast', k_show: 'Program', k_idea: 'Writing idea', k_other: 'Other',
-      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles',
+      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', kp_learn: '🎓 Summaries and lectures', kLearn: '🎓 summary / lecture',
       open: 'Open', markDone: 'Mark as done', markAria: 'Mark as done', unmarkAria: 'Unmark',
       emptyAllTitle: 'Nothing planned yet',
       emptyAllText: 'Add topics, then items for each day: an article, a video, a podcast or a writing idea. This screen shows only what you planned for today.',
@@ -774,7 +780,7 @@ html.big .gear { min-width: 34px; }
   var backupMsg = '';
   var APP_URL = window.location.href.split('#')[0];
   var shareMsg = '', shareManual = false;
-  var sug = { cats: [], topics: [], all: false, kinds: ['video', 'movie', 'podcast', 'show', 'article'], free: '' };
+  var sug = { cats: [], topics: [], all: false, kinds: ['video', 'movie', 'podcast', 'show', 'article', 'learn'], free: '' };
 
   function load() {
     var def = { topics: [], items: [], done: {}, langs: ['he', 'fr', 'en'], ui: 'he', history: [], welcomed: false, showWelcome: true, library: [], platforms: ['youtube', 'apple'], reminder: { on: false, time: '20:00' }, topicsOpen: null, lists: [], theme: 'auto', big: false, safe: true, toured: false, recapSeen: '', nope: [], since: Date.now(), lastBackup: 0, bkNagAt: 0 };
@@ -1261,12 +1267,15 @@ html.big .gear { min-width: 34px; }
     picks = { key: key, status: 'loading', items: [], shift: picks.shift, topic: tp.name };
     var q = tp.name, lang = /[\u0590-\u05FF]/.test(q) ? 'he' : (state.langs[0] || 'en');
     function safe(pr) { return pr.then(function (x) { return x || []; }, function () { return []; }); }
-    Promise.all([safe(srcYouTube(q, 0)), safe(srcDaily(q, 0)), safe(srcApple(q, 0)), safe(srcWiki(q, lang, 0))]).then(function (rs) {
+    var LWp = learnWords(q), lw = LWp[Math.floor(Date.now() / 86400000) % 2];
+    Promise.all([safe(srcYouTube(q, 0)), safe(srcDaily(q, 0)), safe(srcApple(q, 0)), safe(srcWiki(q, lang, 0)), safe(asLearn(srcYouTube(q + ' ' + lw, 0)))]).then(function (rs) {
       if (picks.key !== key) return;
       rs = rs.map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x); }); });
       var vids = rs[0].concat(rs[1]), short = vids.filter(function (r) { return r.dur && r.dur <= 15 * 60; });
       var pod = rs[2].filter(function (r) { return !r.whole; })[0] || rs[2][0];
-      var out = [short[0] || vids[0], pod, rs[3][0]].filter(Boolean);
+      var first = short[0] || vids[0];
+      var learnOne = rs[4].filter(function (r) { return !first || r.url !== first.url; })[0];
+      var out = [first, pod, rs[3][0], learnOne].filter(Boolean);
       if (!out.length) {
         // nothing came back (offline?): ideas from the ready-made list that match the topic
         var cats = topicCats(tp);
@@ -2491,6 +2500,11 @@ html.big .gear { min-width: 34px; }
       if (canFetch) jobs.push(srcYouTube(q, page));
       jobs.push(srcDaily(q, page));
     }
+    if (kinds.indexOf('learn') !== -1) {
+      var LW = learnWords(q);
+      if (canFetch) { jobs.push(asLearn(srcYouTube(q + ' ' + LW[0], page))); jobs.push(asLearn(srcYouTube(q + ' ' + LW[1], page))); }
+      jobs.push(asLearn(srcApple(q + ' ' + LW[0], page)));
+    }
     jobs.push(srcArchive(q, page));
     var pending = jobs.length, today = new Date().getDay(), srcCount = {}, T = taste();
     function finish() {
@@ -2509,7 +2523,7 @@ html.big .gear { min-width: 34px; }
         if (items.suggestion && !sr.suggest && items.suggestion.toLowerCase() !== q.toLowerCase()) sr.suggest = items.suggestion;
         items.forEach(function (x) {
           if (!x.title || !x.url || unsafe(x)) return;
-          var okKind = sug.kinds.indexOf(x.kind) !== -1 || (x.kind === 'video' && sug.kinds.indexOf('show') !== -1);
+          var okKind = sug.kinds.indexOf(x.kind) !== -1 || (x.kind === 'video' && sug.kinds.indexOf('show') !== -1) || (x.learn && sug.kinds.indexOf('learn') !== -1);
           if (!okKind) return;
           if (sr.items.some(function (y) { return y.url === x.url; })) return;
           x.boost = boostOf(x, T, q); x.page = page; x.rank = rank; x.pos = srcCount[rank] = (srcCount[rank] || 0) + 1; x.direct = true; x.site = x.url; x.search = x.title; x.open = false; x.added = ''; x.days = [today]; x.topic = sr.topic; x.lang = x.lang || '';
@@ -2593,6 +2607,7 @@ html.big .gear { min-width: 34px; }
       r.creator ? h('span', { text: r.creator }) : null,
       h('span', { text: t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')) }),
       (r.lang && LANGS[r.lang]) ? h('span', { class: 'tag', text: LANGS[r.lang] }) : null,
+      r.learn ? h('span', { class: 'tag', text: t('kLearn') }) : null,
       r.date ? h('span', { class: 'tag', text: '📅 ' + r.date }) : null,
       (r.dur && minutesOf(r) >= 1) ? h('span', { class: 'tag', text: t('tmLen', fmtDur(r.dur)) }) : null,
       r.forYou ? h('span', { class: 'tag', text: '\u2605 ' + t('sForYou') }) : null,
@@ -2681,7 +2696,8 @@ html.big .gear { min-width: 34px; }
     youtube: function (r) { return r.source === 'YouTube'; },
     video: function (r) { return r.kind === 'video'; },
     news: function (r) { return r.source === 'Google News'; },
-    movie: function (r) { return r.kind === 'movie'; }
+    movie: function (r) { return r.kind === 'movie'; },
+    learn: function (r) { return !!r.learn; }
   };
 
   function curTopic() { return sug.topics.length ? state.topics.filter(function (x) { return x.id === sug.topics[0]; })[0] : null; }
@@ -2773,7 +2789,7 @@ html.big .gear { min-width: 34px; }
     freeIn.addEventListener('input', function (e) { sug.free = e.target.value; boxArmed = ''; fillBox(); box.classList.add('open'); });
     freeIn.addEventListener('blur', function () { setTimeout(function () { box.classList.remove('open'); boxArmed = ''; }, 150); });
     // filters differ from the usual: a dot on the filter button
-    var custom = state.langs.length < 3 || sug.kinds.length < SKINDS.length || !!sug.maxMins || sug.all;
+    var custom = state.langs.length < 3 || sug.kinds.length < FKINDS.length || !!sug.maxMins || sug.all;
     free.appendChild(h('div', { class: 'sb-row' }, h('div', { class: 'sb-field' }, freeIn,
         (cur || sug.free) ? h('button', { type: 'button', class: 'sb-clear', 'aria-label': t('sbClear'), title: t('sbClear'), onclick: clearField }, '\u2715') : null),
       h('button', { type: 'submit', class: 'btn solid sb-go', 'aria-label': t('sGoSearch'), 'aria-busy': sr.status === 'loading' ? 'true' : 'false' },
@@ -2825,7 +2841,7 @@ html.big .gear { min-width: 34px; }
       lf.appendChild(lc); card.appendChild(lf);
       var kf = h('fieldset', null, h('legend', { text: t('sKinds') }));
       var kc = h('div', { class: 'chips' });
-      SKINDS.forEach(function (k) {
+      FKINDS.forEach(function (k) {
         kc.appendChild(h('button', { type: 'button', class: 'chip', 'aria-pressed': sug.kinds.indexOf(k) !== -1 ? 'true' : 'false', onclick: function () { toggle(sug.kinds, k); refresh(); } }, t('kp_' + k)));
       });
       kf.appendChild(kc); card.appendChild(kf);
@@ -2874,7 +2890,7 @@ html.big .gear { min-width: 34px; }
         // every source's results are already here: these only narrow the list
         var art = sug.kinds.indexOf('article') !== -1, vid = sug.kinds.indexOf('video') !== -1 || sug.kinds.indexOf('show') !== -1;
         var oc = h('div', { class: 'chips', style: 'margin:6px 0 10px' }, h('span', { class: 'meta', text: t('sShow') }));
-        var opts = [['web', t('sWeb'), art], ['youtube', 'YouTube', vid], ['video', t('sVideos'), vid], ['movie', t('kp_movie'), sug.kinds.indexOf('movie') !== -1], ['news', t('sGoogleNews'), art]].filter(function (f) {
+        var opts = [['learn', t('kp_learn'), sug.kinds.indexOf('learn') !== -1], ['web', t('sWeb'), art], ['youtube', 'YouTube', vid], ['video', t('sVideos'), vid], ['movie', t('kp_movie'), sug.kinds.indexOf('movie') !== -1], ['news', t('sGoogleNews'), art]].filter(function (f) {
           return f[2] && (sr.only === f[0] || sr.items.some(ONLY[f[0]]));
         });
         if (opts.length > 1 || sr.only) [['', t('sAll'), true]].concat(opts).forEach(function (f) {
