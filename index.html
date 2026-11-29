@@ -306,9 +306,29 @@ html.big .gear { min-width: 34px; }
   // what the search can bring: the kinds above, and book summaries and lectures (videos and podcasts found
   // by adding "book summary" / "lecture" to the topic)
   var FKINDS = SKINDS.concat(['learn']);
-  var LEARN_WORDS = { he: ['סיכום ספר', 'הרצאה'], fr: ['résumé livre', 'conférence'], en: ['book summary', 'lecture'] };
+  // short and to the point: book summaries (the title says it is a summary) and short talks (TED / TEDx),
+  // from YouTube's 4-20 minute videos, and summary podcast episodes of 25 minutes at most
+  var LEARN_WORDS = { he: ['סיכום ספר', 'TEDx'], fr: ['résumé livre', 'TEDx'], en: ['book summary', 'TED'] };
+  var SUMMARY_RE = /סיכום|תקציר|בקצרה|על רגל אחת|summary|summari[sz]ed|résumé|resume du livre|explained|in \d+ minutes|en \d+ minutes|ב[-־]?\s?\d+ דקות/i;
+  var YT_MID = 'EgQQARgD';
   function learnWords(q) { return LEARN_WORDS[/[\u0590-\u05FF]/.test(q) ? 'he' : (state.ui === 'fr' ? 'fr' : 'en')]; }
-  function asLearn(job) { return Promise.resolve(job).then(function (items) { items.forEach(function (x) { x.learn = true; }); return items; }); }
+  function asLearn(job, test) {
+    return Promise.resolve(job).then(function (items) {
+      return items.filter(function (x) {
+        var text = [x.title, x.creator].join(' ');
+        return test.test(text) && (!x.dur || x.dur <= 25 * 60);
+      }).map(function (x) { x.learn = true; return x; });
+    });
+  }
+  function learnJobs(q, page) {
+    var LW = learnWords(q), jobs = [];
+    if (canFetch) {
+      jobs.push(asLearn(srcYouTube(q + ' ' + LW[0], page, YT_MID), SUMMARY_RE));
+      jobs.push(asLearn(srcYouTube(q + ' ' + LW[1], page, YT_MID), /TED/i));
+    }
+    jobs.push(asLearn(srcApple(q + ' ' + LW[0], page).then(function (l) { return l.filter(function (x) { return !x.whole; }); }), SUMMARY_RE));
+    return jobs;
+  }
   var DAYNAMES = {
     he: ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'],
     fr: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
@@ -327,7 +347,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'היום', tab_plan: 'תכנון', tab_suggest: 'הצעות', tab_topics: 'נושאים',
       dayHeader: 'יום {0}', today: 'היום',
       k_article: 'מאמר', k_video: 'סרטון', k_movie: 'סרט', k_podcast: 'פודקאסט', k_show: 'תוכנית', k_idea: 'רעיון לכתיבה', k_other: 'אחר',
-      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkLearn: '🎓 סיכומי ספרים והרצאות', pkMine: '✨ הצעות מותאמות לך', tmOpen: '⏱ זמן לרשותי', kp_learn: '🎓 סיכומים והרצאות', kLearn: '🎓 סיכום / הרצאה',
+      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkLearn: '🎓 סיכומים קצרים והרצאות TED', pkMine: '✨ הצעות מותאמות לך', tmOpen: '⏱ זמן לרשותי', kp_learn: '🎓 סיכומים קצרים', kLearn: '🎓 סיכום / TED',
       open: 'פתיחה', markDone: 'סימון כבוצע', markAria: 'סימון כבוצע', unmarkAria: 'ביטול סימון',
       emptyAllTitle: 'עוד לא תכננת תוכן',
       emptyAllText: 'מוסיפים נושאים, ואז פריטים לכל יום: מאמר, סרטון, פודקאסט או רעיון לכתיבה. כאן יופיע רק מה שתכננת להיום.',
@@ -405,7 +425,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Aujourd’hui', tab_plan: 'Plan', tab_suggest: 'Idées', tab_topics: 'Sujets',
       dayHeader: '{0}', today: 'Aujourd’hui',
       k_article: 'Article', k_video: 'Vidéo', k_movie: 'Film', k_podcast: 'Podcast', k_show: 'Émission', k_idea: 'Idée d’écriture', k_other: 'Autre',
-      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkLearn: '🎓 Résumés de livres et conférences', pkMine: '✨ Suggestions pour vous', tmOpen: '⏱ Mon temps disponible', kp_learn: '🎓 Résumés et conférences', kLearn: '🎓 résumé / conférence',
+      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkLearn: '🎓 Résumés courts et conférences TED', pkMine: '✨ Suggestions pour vous', tmOpen: '⏱ Mon temps disponible', kp_learn: '🎓 Résumés courts', kLearn: '🎓 résumé / TED',
       open: 'Ouvrir', markDone: 'Marquer comme fait', markAria: 'Marquer comme fait', unmarkAria: 'Annuler',
       emptyAllTitle: 'Rien de prévu pour l’instant',
       emptyAllText: 'Ajoutez des sujets, puis des éléments pour chaque jour : article, vidéo, podcast ou idée d’écriture. Cet écran n’affiche que ce que vous avez prévu pour aujourd’hui.',
@@ -483,7 +503,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Today', tab_plan: 'Plan', tab_suggest: 'Ideas', tab_topics: 'Topics',
       dayHeader: '{0}', today: 'Today',
       k_article: 'Article', k_video: 'Video', k_movie: 'Movie', k_podcast: 'Podcast', k_show: 'Program', k_idea: 'Writing idea', k_other: 'Other',
-      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkLearn: '🎓 Book summaries and lectures', pkMine: '✨ Suggestions for you', tmOpen: '⏱ Time I have', kp_learn: '🎓 Summaries and lectures', kLearn: '🎓 summary / lecture',
+      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkLearn: '🎓 Short summaries and TED talks', pkMine: '✨ Suggestions for you', tmOpen: '⏱ Time I have', kp_learn: '🎓 Short summaries', kLearn: '🎓 summary / TED',
       open: 'Open', markDone: 'Mark as done', markAria: 'Mark as done', unmarkAria: 'Unmark',
       emptyAllTitle: 'Nothing planned yet',
       emptyAllText: 'Add topics, then items for each day: an article, a video, a podcast or a writing idea. This screen shows only what you planned for today.',
@@ -1278,8 +1298,8 @@ html.big .gear { min-width: 34px; }
     picks = { key: key, status: 'loading', items: [], shift: picks.shift, topic: tp.name, open: picks.open || {} };
     var q = tp.name, lang = /[\u0590-\u05FF]/.test(q) ? 'he' : (state.langs[0] || 'en');
     function safe(pr) { return pr.then(function (x) { return x || []; }, function () { return []; }); }
-    var LWp = learnWords(q);
-    Promise.all([safe(srcYouTube(q, 0)), safe(srcDaily(q, 0)), safe(srcApple(q, 0)), safe(srcWiki(q, lang, 0)), safe(asLearn(srcYouTube(q + ' ' + LWp[0], 0))), safe(asLearn(srcYouTube(q + ' ' + LWp[1], 0)))]).then(function (rs) {
+    var LJ = learnJobs(q, 0);
+    Promise.all([safe(srcYouTube(q, 0)), safe(srcDaily(q, 0)), safe(srcApple(q, 0)), safe(srcWiki(q, lang, 0)), safe(LJ[0] || Promise.resolve([])), safe(LJ[1] || Promise.resolve([])), safe(LJ[2] || LJ[0] || Promise.resolve([]))]).then(function (rs) {
       if (picks.key !== key) return;
       rs = rs.map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x); }); });
       var vids = rs[0].concat(rs[1]), short = vids.filter(function (r) { return r.dur && r.dur <= 15 * 60; });
@@ -1288,7 +1308,7 @@ html.big .gear { min-width: 34px; }
       // up to two book summaries and two lectures, alternating, none the same as the video above
       var seenU = {}; if (first) seenU[first.url] = 1;
       var learnAll = [];
-      for (var li = 0; li < 2; li++) [rs[4][li], rs[5][li]].forEach(function (r) { if (r && !seenU[r.url]) { seenU[r.url] = 1; learnAll.push(r); } });
+      for (var li = 0; li < 2; li++) [rs[4][li], rs[6][li], rs[5][li]].forEach(function (r) { if (r && !seenU[r.url] && learnAll.length < 4) { seenU[r.url] = 1; learnAll.push(r); } });
       var out = [first, pod, rs[3][0]].filter(Boolean).concat(learnAll);
       if (!out.length) {
         // nothing came back (offline?): ideas from the ready-made list that match the topic
@@ -2415,8 +2435,8 @@ html.big .gear { min-width: 34px; }
 
   // YouTube's own results page carries its results as JSON (ytInitialData)
   function ytText(x) { return x ? (x.simpleText || (x.runs || []).map(function (r) { return r.text; }).join('')) : ''; }
-  function srcYouTube(q, page) {
-    return fetchText('https://www.youtube.com/results?sp=EgIQAQ%3D%3D&hl=' + state.ui + (state.safe ? '&glila_safe=1' : '') + '&search_query=' + encodeURIComponent(q)).then(function (text) {
+  function srcYouTube(q, page, sp) {
+    return fetchText('https://www.youtube.com/results?sp=' + encodeURIComponent(sp || 'EgIQAQ==') + '&hl=' + state.ui + (state.safe ? '&glila_safe=1' : '') + '&search_query=' + encodeURIComponent(q)).then(function (text) {
       var m = text.match(/ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
       if (!m) throw new Error('youtube');
       var found = [];
@@ -2532,9 +2552,7 @@ html.big .gear { min-width: 34px; }
       jobs.push(srcDaily(q, page));
     }
     if (kinds.indexOf('learn') !== -1) {
-      var LW = learnWords(q);
-      if (canFetch) { jobs.push(asLearn(srcYouTube(q + ' ' + LW[0], page))); jobs.push(asLearn(srcYouTube(q + ' ' + LW[1], page))); }
-      jobs.push(asLearn(srcApple(q + ' ' + LW[0], page)));
+      learnJobs(q, page).forEach(function (j) { jobs.push(j); });
     }
     jobs.push(srcArchive(q, page));
     var pending = jobs.length, today = new Date().getDay(), srcCount = {}, T = taste();
