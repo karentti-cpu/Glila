@@ -1323,7 +1323,8 @@ html.big .gear { min-width: 34px; }
     loadLearn(tp);
     Promise.all([safe(srcYouTube(q, 0)), safe(srcDaily(q, 0)), safe(srcApple(q, 0)), safe(srcWiki(q, lang, 0))]).then(function (rs) {
       if (picks.key !== key) return;
-      rs = rs.map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x); }); });
+      var sk = seenKeys();
+      rs = rs.map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk); }); });
       var vids = rs[0].concat(rs[1]), short = vids.filter(function (r) { return r.dur && r.dur <= 15 * 60; });
       var pod = rs[2].filter(function (r) { return !r.whole; })[0] || rs[2][0];
       var first = short[0] || vids[0];
@@ -1352,7 +1353,8 @@ html.big .gear { min-width: 34px; }
       return Promise.all(LJ.map(safe)).then(function (rs) {
         if (picks.learnKey !== key) return;
         // up to four: a summary, a podcast summary, a talk, in turn
-        var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x); }); });
+        var sk = seenKeys();
+        var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk); }); });
         var seenU = {}, out = [];
         for (var i = 0; i < 4; i++) lists.forEach(function (l) { var r = l[i]; if (r && !seenU[r.url] && out.length < 4) { seenU[r.url] = 1; out.push(r); } });
         out.forEach(function (r) { r.direct = !!r.url; r.site = r.site || r.url || ''; r.days = [new Date().getDay()]; r.added = ''; });
@@ -2811,10 +2813,22 @@ html.big .gear { min-width: 34px; }
     sug.topics = [tp.id]; sug.all = false;
     runSearch(tp.name, tp.name);
   }
+  function seenKeys() {
+    var k = {};
+    state.history.forEach(function (e) { if (e.action === 'open' || e.action === 'done' || e.action === 'planned') { if (e.url) k[e.url] = 1; k[String(e.title).toLowerCase()] = 1; } });
+    state.items.forEach(function (i) { if (i.url) k[i.url] = 1; k[String(i.title).toLowerCase()] = 1; });
+    return k;
+  }
+  function isSeen(r, k) {
+    var full = String(r.creator && !r.direct ? r.title + ' - ' + r.creator : r.title).toLowerCase();
+    return !!(k[r.site] || k[r.url] || k[String(r.title).toLowerCase()] || k[full]);
+  }
+  var libShift = 0;
   function srShown() {
     var shown = (sr.only ? sr.items.filter(ONLY[sr.only]) : sr.items).filter(function (r) { return r.justNoped || !isNope(r); });
     if (sug.maxMins) shown = shown.filter(function (r) { var m = minutesOf(r); return !m || m <= sug.maxMins; });
-    return shown;
+    var k = seenKeys();
+    return shown.filter(function (r) { return !isSeen(r, k); }).concat(shown.filter(function (r) { return isSeen(r, k); }));
   }
   function toResults() { var a = document.getElementById('res-anchor'); if (a) window.scrollTo(0, a.getBoundingClientRect().top + window.scrollY - 12); }
   function refresh() { if (sr.q && sr.status !== 'idle') { srQuiet = true; runSearch(sr.q, sr.topic); } else render(); }
@@ -2975,11 +2989,22 @@ html.big .gear { min-width: 34px; }
     var TT = taste();
     builtin.forEach(function (x) { x.boost = boostOf(x, TT, cur ? cur.name : ''); });
     builtin = builtin.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return (b.x.boost - a.x.boost) || (a.i - b.i); }).map(function (o) { return o.x; });
+    var moreLib = false;
+    if (!sug.all) {
+      var sk = seenKeys(), fresh = builtin.filter(function (x) { return x.added || x.justNoped || !isSeen(x, sk); });
+      if (fresh.length) builtin = fresh;
+      if (builtin.length > 3) {
+        var start = (Math.floor(Date.now() / 86400000) * 3 + libShift * 3) % builtin.length;
+        builtin = builtin.concat(builtin).slice(start, start + 3);
+        moreLib = true;
+      }
+    }
     if (builtin.length) {
       app.appendChild(h('h2', { class: 'sec', style: 'font-size:22px', text: explicit ? t('sSugFor', cur.name) : t('sSugAll') }));
       var bul = h('ul', { class: 'list' });
       builtin.forEach(function (r) { bul.appendChild(cardFor(r)); });
       app.appendChild(bul);
+      if (moreLib) app.appendChild(h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn small', onclick: function () { libShift++; render(); } }, t('pkOther'))));
     }
     if (!explicit && sr.status === 'idle') app.appendChild(h('p', { class: 'none-line', style: 'margin-top:10px', text: t('sPickTopic') }));
 
