@@ -276,6 +276,8 @@ html.big .gear { min-width: 34px; }
 .pick-row .txt b { font-size: 16px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .pick-row .txt small { color: var(--muted); font-size: 14px; }
 .pick-row .acts { margin: 0; padding-inline-start: 66px; }
+.pk-group { margin: 8px 0 0; font-size: 17px; color: var(--accent); }
+.pk-group + .pick-row { border-top: 0; padding-top: 2px; }
 /* a title in another language keeps its own word order ("10 OBJETS…", not "OBJETS… 10"), aligned like the screen */
 .title, .sg .name, .pick-row .txt b { unicode-bidi: plaintext; }
 [dir=rtl] .title, [dir=rtl] .sg .name, [dir=rtl] .pick-row .txt b { text-align: right; }
@@ -323,7 +325,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'היום', tab_plan: 'תכנון', tab_suggest: 'הצעות', tab_topics: 'נושאים',
       dayHeader: 'יום {0}', today: 'היום',
       k_article: 'מאמר', k_video: 'סרטון', k_movie: 'סרט', k_podcast: 'פודקאסט', k_show: 'תוכנית', k_idea: 'רעיון לכתיבה', k_other: 'אחר',
-      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', kp_learn: '🎓 סיכומים והרצאות', kLearn: '🎓 סיכום / הרצאה',
+      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkShort: '⏱ עד רבע שעה', pkLong: '⏱ כשיש יותר זמן', kp_learn: '🎓 סיכומים והרצאות', kLearn: '🎓 סיכום / הרצאה',
       open: 'פתיחה', markDone: 'סימון כבוצע', markAria: 'סימון כבוצע', unmarkAria: 'ביטול סימון',
       emptyAllTitle: 'עוד לא תכננת תוכן',
       emptyAllText: 'מוסיפים נושאים, ואז פריטים לכל יום: מאמר, סרטון, פודקאסט או רעיון לכתיבה. כאן יופיע רק מה שתכננת להיום.',
@@ -401,7 +403,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Aujourd’hui', tab_plan: 'Plan', tab_suggest: 'Idées', tab_topics: 'Sujets',
       dayHeader: '{0}', today: 'Aujourd’hui',
       k_article: 'Article', k_video: 'Vidéo', k_movie: 'Film', k_podcast: 'Podcast', k_show: 'Émission', k_idea: 'Idée d’écriture', k_other: 'Autre',
-      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', kp_learn: '🎓 Résumés et conférences', kLearn: '🎓 résumé / conférence',
+      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkShort: '⏱ Un quart d’heure au plus', pkLong: '⏱ Quand j’ai plus de temps', kp_learn: '🎓 Résumés et conférences', kLearn: '🎓 résumé / conférence',
       open: 'Ouvrir', markDone: 'Marquer comme fait', markAria: 'Marquer comme fait', unmarkAria: 'Annuler',
       emptyAllTitle: 'Rien de prévu pour l’instant',
       emptyAllText: 'Ajoutez des sujets, puis des éléments pour chaque jour : article, vidéo, podcast ou idée d’écriture. Cet écran n’affiche que ce que vous avez prévu pour aujourd’hui.',
@@ -479,7 +481,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Today', tab_plan: 'Plan', tab_suggest: 'Ideas', tab_topics: 'Topics',
       dayHeader: '{0}', today: 'Today',
       k_article: 'Article', k_video: 'Video', k_movie: 'Movie', k_podcast: 'Podcast', k_show: 'Program', k_idea: 'Writing idea', k_other: 'Other',
-      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', kp_learn: '🎓 Summaries and lectures', kLearn: '🎓 summary / lecture',
+      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkShort: '⏱ Up to a quarter of an hour', pkLong: '⏱ When I have more time', kp_learn: '🎓 Summaries and lectures', kLearn: '🎓 summary / lecture',
       open: 'Open', markDone: 'Mark as done', markAria: 'Mark as done', unmarkAria: 'Unmark',
       emptyAllTitle: 'Nothing planned yet',
       emptyAllText: 'Add topics, then items for each day: an article, a video, a podcast or a writing idea. This screen shows only what you planned for today.',
@@ -1305,14 +1307,22 @@ html.big .gear { min-width: 34px; }
     box.appendChild(h('h2', { text: t('pkTitle') }));
     box.appendChild(h('div', { class: 'meta', text: t('pkFrom', tp.name) }));
     if (picks.status === 'loading') box.appendChild(h('p', { class: 'status', style: 'margin:0', text: t('pkLoading') }));
-    picks.items.forEach(function (r) {
+    // two groups by the time they take, each under its heading; the rows show what kind of thing it is
+    var shortOnes = picks.items.filter(function (r) { var mm = minutesOf(r); return mm > 0 && mm <= 15; });
+    var longOnes = picks.items.filter(function (r) { return shortOnes.indexOf(r) === -1; });
+    [[shortOnes, 'pkShort'], [longOnes, 'pkLong']].forEach(function (g) {
+      if (!g[0].length) return;
+      box.appendChild(h('h3', { class: 'pk-group', text: t(g[1]) }));
+      g[0].forEach(pickRow);
+    });
+    function pickRow(r) {
       var url = safeUrl(r.site || r.url) || searchUrl(r);
       var m = Math.round(minutesOf(r));
       // a row: the picture and the whole title on top, the buttons below, so the title isn't squeezed
       box.appendChild(h('div', { class: 'pick-row' },
         h('div', { class: 'pk-top' }, thumbOf(r),
           h('div', { class: 'txt' }, h('b', { text: r.title }),
-            h('small', { text: [t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')), m ? fmtDur(m * 60) : '', r.date || '', r.learn ? t('kLearn') : ''].filter(Boolean).join(' · ') }))),
+            h('small', { text: r.learn ? t('kLearn') : (KIND_EMOJI[r.kind] || '✨') + ' ' + t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')) }))),
         h('div', { class: 'acts' },
         h('a', { class: 'btn small', href: url, target: '_blank', rel: 'noopener noreferrer', onclick: function () {
           logHistory({ title: r.title, url: url, kind: r.kind, lang: r.lang, mins: m }, 'open', tp.name);
@@ -1323,7 +1333,7 @@ html.big .gear { min-width: 34px; }
           state.items.push(nt); logHistory(nt, 'planned'); r.added = 'plan'; save(); render();
         } }, t('tdAdd')),
         r.added ? null : nopeBtn(r, function () { picks.items = picks.items.filter(function (x) { return x !== r; }); }))));
-    });
+    }
     if (picks.status === 'done' && state.topics.length > 1) box.appendChild(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn small', onclick: function () { picks.shift++; picks.key = ''; render(); } }, t('pkOther'))));
     return box;
   }
