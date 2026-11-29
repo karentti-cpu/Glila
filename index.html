@@ -269,11 +269,17 @@ html.big .gear { min-width: 34px; }
 .gear { flex: none; background: none; border: 1.5px solid var(--line); border-radius: 999px; min-width: 40px; min-height: 36px; font-size: 18px; color: inherit; }
 .picks { margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--accent); display: flex; flex-direction: column; gap: 10px; }
 .picks h2 { margin: 0; font-size: 19px; }
-.pick-row { display: flex; align-items: center; gap: 10px; }
-.pick-row .sg-thumb { width: 52px; height: 52px; font-size: 24px; }
-.pick-row .txt { flex: 1; min-width: 0; }
-.pick-row .txt b { display: block; font-size: 15px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.pick-row .txt small { color: var(--muted); font-size: 13px; }
+.pick-row { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pick-row .pk-top { display: flex; align-items: flex-start; gap: 10px; }
+.pick-row .sg-thumb { width: 56px; height: 56px; font-size: 24px; flex: none; }
+.pick-row .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pick-row .txt b { font-size: 16px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.pick-row .txt small { color: var(--muted); font-size: 14px; }
+.pick-row .acts { margin: 0; padding-inline-start: 66px; }
+/* a title in another language keeps its own word order ("10 OBJETS…", not "OBJETS… 10"), aligned like the screen */
+.title, .sg .name, .pick-row .txt b { unicode-bidi: plaintext; }
+[dir=rtl] .title, [dir=rtl] .sg .name, [dir=rtl] .pick-row .txt b { text-align: right; }
+[dir=ltr] .title, [dir=ltr] .sg .name, [dir=ltr] .pick-row .txt b { text-align: left; }
 .langbar { display: flex; gap: 6px; flex: none; }
 .langbar .chip.small { padding: 2px 10px; min-width: 40px; }
 @media (prefers-reduced-motion: reduce) { .progress .bar span { transition: none; } }
@@ -1302,17 +1308,21 @@ html.big .gear { min-width: 34px; }
     picks.items.forEach(function (r) {
       var url = safeUrl(r.site || r.url) || searchUrl(r);
       var m = Math.round(minutesOf(r));
-      box.appendChild(h('div', { class: 'pick-row' }, thumbOf(r),
-        h('div', { class: 'txt' }, h('b', { text: r.title }), h('small', { text: t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')) + (m ? ' · ' + fmtDur(m * 60) : '') + (r.date ? ' · ' + r.date : '') })),
+      // a row: the picture and the whole title on top, the buttons below, so the title isn't squeezed
+      box.appendChild(h('div', { class: 'pick-row' },
+        h('div', { class: 'pk-top' }, thumbOf(r),
+          h('div', { class: 'txt' }, h('b', { text: r.title }),
+            h('small', { text: [t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')), m ? fmtDur(m * 60) : '', r.date || '', r.learn ? t('kLearn') : ''].filter(Boolean).join(' · ') }))),
+        h('div', { class: 'acts' },
         h('a', { class: 'btn small', href: url, target: '_blank', rel: 'noopener noreferrer', onclick: function () {
           logHistory({ title: r.title, url: url, kind: r.kind, lang: r.lang, mins: m }, 'open', tp.name);
-        } }, '\u25B6'),
+        } }, '\u25B6 ' + t('open')),
         r.added ? h('span', { class: 'added', text: '\u2713' }) : h('button', { type: 'button', class: 'btn small solid', 'aria-label': t('tdAdd'), onclick: function () {
           r.days = [new Date().getDay()]; r.topic = tp.name; r.mine = false;
           var nt = itemFromSuggestion(r, tp.id, r.days, false);
           state.items.push(nt); logHistory(nt, 'planned'); r.added = 'plan'; save(); render();
         } }, t('tdAdd')),
-        r.added ? null : nopeBtn(r, function () { picks.items = picks.items.filter(function (x) { return x !== r; }); })));
+        r.added ? null : nopeBtn(r, function () { picks.items = picks.items.filter(function (x) { return x !== r; }); }))));
     });
     if (picks.status === 'done' && state.topics.length > 1) box.appendChild(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn small', onclick: function () { picks.shift++; picks.key = ''; render(); } }, t('pkOther'))));
     return box;
