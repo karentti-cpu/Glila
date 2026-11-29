@@ -1324,10 +1324,13 @@ html.big .gear { min-width: 34px; }
       if (picks.key !== key) return;
       var sk = seenKeys();
       rs = rs.map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk); }); });
+      // not always the first result: each time the topic comes round, another one of its top five
+      var turn = Math.floor(Date.now() / 86400000 / Math.max(1, state.topics.length)) + picks.shift;
+      function oneOf(l) { return l.length ? l[turn % Math.min(5, l.length)] : null; }
       var vids = rs[0].concat(rs[1]), short = vids.filter(function (r) { return r.dur && r.dur <= 15 * 60; });
-      var pod = rs[2].filter(function (r) { return !r.whole; })[0] || rs[2][0];
-      var first = short[0] || vids[0];
-      var out = [first, pod, rs[3][0]].filter(Boolean);
+      var eps = rs[2].filter(function (r) { return !r.whole; });
+      var first = oneOf(short) || oneOf(vids);
+      var out = [first, oneOf(eps) || oneOf(rs[2]), oneOf(rs[3])].filter(Boolean);
       if (!out.length) {
         // nothing came back (offline?): ideas from the ready-made list that match the topic
         var cats = topicCats(tp);
@@ -1368,6 +1371,9 @@ html.big .gear { min-width: 34px; }
         var sk = seenKeys();
         var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk) && inLang(x.title, lang); }); });
         var seenU = {}, out = [];
+        // each time, from another place in the results, so it isn't the same four
+        var turn = Math.floor(Date.now() / 86400000 / Math.max(1, state.topics.length));
+        lists = lists.map(function (l) { var k = l.length > 4 ? (turn * 2) % l.length : 0; return l.slice(k).concat(l.slice(0, k)); });
         for (var i = 0; i < 4; i++) lists.forEach(function (l) { var r = l[i]; if (r && !seenU[r.url] && out.length < 4) { seenU[r.url] = 1; out.push(r); } });
         out.forEach(function (r) { r.direct = !!r.url; r.site = r.site || r.url || ''; r.days = [new Date().getDay()]; r.added = ''; });
         picks.learnItems = out; picks.learnStatus = 'done';
