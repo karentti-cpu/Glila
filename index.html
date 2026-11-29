@@ -48,6 +48,9 @@
 }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); touch-action: manipulation; }
 html, body { overflow-x: clip; }
+/* a long link or word in a title or description wraps instead of making the page wider than the phone */
+#app { overflow-wrap: anywhere; }
+#app input, #app select, #app textarea { overflow-wrap: normal; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
