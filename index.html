@@ -335,12 +335,7 @@ html.big .gear { min-width: 34px; }
         return out;
       });
     }
-    return links(q).then(function (x) {
-      if (x) return x;
-      // not a page title: the first search result's page, in the other language
-      var u = 'https://' + from + '.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srprop=&srsearch=' + encodeURIComponent(q);
-      return either(u + '&origin=*', u).then(function (d) { var r = d.query && d.query.search && d.query.search[0]; return r ? links(r.title) : ''; });
-    }).then(function (x) { x = String(x || '').replace(/\s*\([^)]*\)\s*$/, ''); transCache[k] = x || q; return transCache[k]; }, function () { return q; });
+    return links(q).then(function (x) { x = String(x || '').replace(/\s*\([^)]*\)\s*$/, ''); transCache[k] = x || q; return transCache[k]; }, function () { return q; });
   }
   function learnJobs(q, page, lang) {
     var LW = learnWords(q, lang), jobs = [];
@@ -369,7 +364,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'היום', tab_plan: 'תכנון', tab_suggest: 'הצעות', tab_topics: 'נושאים',
       dayHeader: 'יום {0}', today: 'היום',
       k_article: 'מאמר', k_video: 'סרטון', k_movie: 'סרט', k_podcast: 'פודקאסט', k_show: 'תוכנית', k_idea: 'רעיון לכתיבה', k_other: 'אחר',
-      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkLearn: '🎓 סיכומים קצרים והרצאות TED', pkLangIn: 'בשפה:', pkNoLearn: 'לא נמצאו סיכומים קצרים בשפה הזו. אפשר לנסות שפה אחרת.', pkTrans: 'מחפשים בשם "{0}"', pkMine: '✨ הצעות מותאמות לך', tmOpen: '⏱ זמן לרשותי', kp_learn: '🎓 סיכומים קצרים', kLearn: '🎓 סיכום / TED',
+      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkLearn: '🎓 סיכומים קצרים והרצאות TED', pkLangIn: 'בשפה:', pkNoLearn: 'לא נמצאו סיכומים קצרים בשפה הזו. אפשר לנסות שפה אחרת.', pkTrans: 'מחפשים בתחום: {0}', pkMine: '✨ הצעות מותאמות לך', tmOpen: '⏱ זמן לרשותי', kp_learn: '🎓 סיכומים קצרים', kLearn: '🎓 סיכום / TED',
       open: 'פתיחה', markDone: 'סימון כבוצע', markAria: 'סימון כבוצע', unmarkAria: 'ביטול סימון',
       emptyAllTitle: 'עוד לא תכננת תוכן',
       emptyAllText: 'מוסיפים נושאים, ואז פריטים לכל יום: מאמר, סרטון, פודקאסט או רעיון לכתיבה. כאן יופיע רק מה שתכננת להיום.',
@@ -447,7 +442,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Aujourd’hui', tab_plan: 'Plan', tab_suggest: 'Idées', tab_topics: 'Sujets',
       dayHeader: '{0}', today: 'Aujourd’hui',
       k_article: 'Article', k_video: 'Vidéo', k_movie: 'Film', k_podcast: 'Podcast', k_show: 'Émission', k_idea: 'Idée d’écriture', k_other: 'Autre',
-      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkLearn: '🎓 Résumés courts et conférences TED', pkLangIn: 'En :', pkNoLearn: 'Pas de résumé court dans cette langue. Essayez-en une autre.', pkTrans: 'Recherche sous le nom « {0} »', pkMine: '✨ Suggestions pour vous', tmOpen: '⏱ Mon temps disponible', kp_learn: '🎓 Résumés courts', kLearn: '🎓 résumé / TED',
+      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkLearn: '🎓 Résumés courts et conférences TED', pkLangIn: 'En :', pkNoLearn: 'Pas de résumé court dans cette langue. Essayez-en une autre.', pkTrans: 'Domaine : {0}', pkMine: '✨ Suggestions pour vous', tmOpen: '⏱ Mon temps disponible', kp_learn: '🎓 Résumés courts', kLearn: '🎓 résumé / TED',
       open: 'Ouvrir', markDone: 'Marquer comme fait', markAria: 'Marquer comme fait', unmarkAria: 'Annuler',
       emptyAllTitle: 'Rien de prévu pour l’instant',
       emptyAllText: 'Ajoutez des sujets, puis des éléments pour chaque jour : article, vidéo, podcast ou idée d’écriture. Cet écran n’affiche que ce que vous avez prévu pour aujourd’hui.',
@@ -525,7 +520,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Today', tab_plan: 'Plan', tab_suggest: 'Ideas', tab_topics: 'Topics',
       dayHeader: '{0}', today: 'Today',
       k_article: 'Article', k_video: 'Video', k_movie: 'Movie', k_podcast: 'Podcast', k_show: 'Program', k_idea: 'Writing idea', k_other: 'Other',
-      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkLearn: '🎓 Short summaries and TED talks', pkLangIn: 'In:', pkNoLearn: 'No short summaries in this language. Try another one.', pkTrans: 'Searching as “{0}”', pkMine: '✨ Suggestions for you', tmOpen: '⏱ Time I have', kp_learn: '🎓 Short summaries', kLearn: '🎓 summary / TED',
+      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkLearn: '🎓 Short summaries and TED talks', pkLangIn: 'In:', pkNoLearn: 'No short summaries in this language. Try another one.', pkTrans: 'Field: {0}', pkMine: '✨ Suggestions for you', tmOpen: '⏱ Time I have', kp_learn: '🎓 Short summaries', kLearn: '🎓 summary / TED',
       open: 'Open', markDone: 'Mark as done', markAria: 'Mark as done', unmarkAria: 'Unmark',
       emptyAllTitle: 'Nothing planned yet',
       emptyAllText: 'Add topics, then items for each day: an article, a video, a podcast or a writing idea. This screen shows only what you planned for today.',
@@ -1340,13 +1335,24 @@ html.big .gear { min-width: 34px; }
     });
   }
   // short summaries and TED talks for the day's topic, in the language chosen for them (the topic's own by default)
+  // a title in the chosen language: Hebrew letters; French words or accents; English words and no Hebrew
+  function inLang(title, lang) {
+    var x = ' ' + String(title || '').toLowerCase() + ' ';
+    if (lang === 'he') return /[\u05d0-\u05ea]/.test(x);
+    if (/[\u05d0-\u05ea]/.test(x)) return false;
+    var fr = /[éèêàùçôîœ]|\s(le|la|les|des|du|une|et|pour|comment|pourquoi|résumé|livre)\s/.test(x);
+    if (lang === 'fr') return fr;
+    return !fr || /\s(the|and|of|how|why|your|you|to|book|summary)\s/.test(x);
+  }
   function learnLang(tp) { return state.learnLang || langOf(tp.name); }
   function loadLearn(tp) {
     var lang = learnLang(tp), key = picks.key + '|' + lang;
     if (picks.learnKey === key) return;
     picks.learnKey = key; picks.learnStatus = 'loading'; picks.learnItems = []; picks.learnQ = '';
     function safe(pr) { return Promise.resolve(pr).then(function (x) { return x || []; }, function () { return []; }); }
-    translateTopic(tp.name, lang).then(function (q) {
+    var cats = topicCats(tp);
+    var field = cats.length ? String(LIB_CATS[cats[0]][lang]).split(/,|\s(?:et|and)\s|\sו/)[0].trim() : '';
+    (field ? Promise.resolve(field) : translateTopic(tp.name, lang)).then(function (q) {
       if (picks.learnKey !== key) return;
       picks.learnQ = q;
       var LJ = learnJobs(q, 0, lang);
@@ -1354,7 +1360,7 @@ html.big .gear { min-width: 34px; }
         if (picks.learnKey !== key) return;
         // up to four: a summary, a podcast summary, a talk, in turn
         var sk = seenKeys();
-        var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk); }); });
+        var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk) && inLang(x.title, lang); }); });
         var seenU = {}, out = [];
         for (var i = 0; i < 4; i++) lists.forEach(function (l) { var r = l[i]; if (r && !seenU[r.url] && out.length < 4) { seenU[r.url] = 1; out.push(r); } });
         out.forEach(function (r) { r.direct = !!r.url; r.site = r.site || r.url || ''; r.days = [new Date().getDay()]; r.added = ''; });
@@ -1394,7 +1400,7 @@ html.big .gear { min-width: 34px; }
           lc.appendChild(h('button', { type: 'button', class: 'chip small', 'aria-pressed': cur === k ? 'true' : 'false', onclick: function () { state.learnLang = k; save(); loadLearn(tp); render(); } }, LANGS[k]));
         });
         box.appendChild(lc);
-        if (picks.learnQ && picks.learnQ !== tp.name) box.appendChild(h('div', { class: 'meta', text: t('pkTrans', picks.learnQ) }));
+        if (picks.learnQ) box.appendChild(h('div', { class: 'meta', text: t('pkTrans', picks.learnQ) }));
         if (picks.learnStatus === 'loading') box.appendChild(h('p', { class: 'status', style: 'margin:0', text: t('pkLoading') }));
         else if (!g[0].length) box.appendChild(h('p', { class: 'none-line', style: 'margin:0', text: t('pkNoLearn') }));
       }
