@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>גלילה חכמה</title>
 <meta name="description" content="במקום לגלול, בוחרים מה לראות. סרטונים, פודקאסטים, סרטים ומאמרים מנושאים שמעניינים אותך.">
 <link rel="canonical" href="https://karenmor.com/glila/">
@@ -46,7 +46,8 @@
   --bg: #0F1C1B; --surface: #172827; --ink: #E6F0EE; --muted: #93ACA8;
   --line: #2A4240; --accent: #5CC4BB; --accent-ink: #0B1B1A; --sun: #F2B544; --danger: #E5806F;
 }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); touch-action: manipulation; }
+html, body { overflow-x: clip; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
