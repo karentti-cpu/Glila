@@ -1,7 +1,7 @@
 {
-  "name": "גלילה חכמה",
-  "short_name": "גלילה חכמה",
-  "description": "במקום לגלול, בוחרים מה לראות",
+  "name": "גלילה",
+  "short_name": "גלילה",
+  "description": "שווה כל גלילה",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
