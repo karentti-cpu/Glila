@@ -201,7 +201,9 @@ nav.tabs button[aria-current=page] { color: var(--accent); background: color-mix
 .sb-status { font-size: 15px; color: var(--muted); }
 .sb-see { background: none; border: 0; padding: 2px 0; font: inherit; font-weight: 700; color: var(--accent); }
 .sb-field { position: relative; flex: 1 1 auto; min-width: 0; display: flex; }
-.sb-field input { flex: 1 1 auto; min-width: 0; padding-inline-end: 44px; }
+.sb-field input { flex: 1 1 auto; min-width: 0; }
+[dir=ltr] .sb-field input { padding-right: 44px; }
+[dir=rtl] .sb-field input { padding-left: 44px; }
 .sb-field input.is-topic { font-weight: 700; color: var(--accent); }
 .sb-field input::-webkit-search-cancel-button { display: none; }
 .sb-clear { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); font-size: 18px; font-weight: 700; }
