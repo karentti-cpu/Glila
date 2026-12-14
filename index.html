@@ -51,6 +51,9 @@ html, body { overflow-x: clip; }
 /* a long link or word in a title or description wraps instead of making the page wider than the phone */
 #app { overflow-wrap: anywhere; }
 #app input, #app select, #app textarea { overflow-wrap: normal; }
+/* a button's words never break in the middle ("Modifi-er"); the row of buttons wraps instead */
+#app .btn, #app .chip { overflow-wrap: normal; word-break: keep-all; }
+#app .racts { flex-wrap: wrap; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
@@ -1094,11 +1097,12 @@ html.big .gear { min-width: 34px; }
       (opts.check && it.learned) ? h('div', { class: 'learned', text: '💡 ' + it.learned }) : null,
       opts.check ? h('div', { class: 'acts', style: 'margin-top:6px' }, likeBtn(itemLike(it)), nextBtn(itemLike(it))) : null,
       (opts.check && isDone && learnFor === it.id) ? learnBox(it) : null));
-    if (opts.open) {
-      row.appendChild(h('a', { class: 'btn small', href: url || webSearchUrl(it), target: '_blank', rel: 'noopener noreferrer', onclick: function () { logHistory(it, 'open'); } }, url ? t('open') : t('sGoogle')));
-    }
+    var openBtn = opts.open ? h('a', { class: 'btn small' + (opts.edit || opts.remove ? ' solid' : ''), href: url || webSearchUrl(it), target: '_blank', rel: 'noopener noreferrer', onclick: function () { logHistory(it, 'open'); } }, url ? t('open') : t('sGoogle')) : null;
+    if (openBtn && !(opts.edit || opts.remove)) row.appendChild(openBtn);
     if (opts.edit || opts.remove) {
       var acts = h('div', { class: 'racts' });
+      // in the plan: open first, then edit and delete
+      if (openBtn) acts.appendChild(openBtn);
       if (opts.edit) acts.appendChild(h('button', { type: 'button', class: 'btn small', onclick: function () { startEdit(it); } }, t('edit')));
       if (opts.remove) {
         var armedHere = armed === 'item:' + it.id;
@@ -2017,7 +2021,7 @@ html.big .gear { min-width: 34px; }
       anyDay = true;
       app.appendChild(h('h2', { class: 'sec' }, t('dayHeader', days()[d]), n === 0 ? h('span', { class: 'tag-today', text: t('today') }) : null));
       var ul = h('ul', { class: 'list' });
-      its.forEach(function (it) { ul.appendChild(itemRow(it, { edit: true, remove: true })); });
+      its.forEach(function (it) { ul.appendChild(itemRow(it, { open: true, edit: true, remove: true })); });
       app.appendChild(ul);
     }
     if (!anyDay) app.appendChild(h('p', { class: 'none-line', style: 'margin-top:14px', text: t('emptyLine') }));
@@ -2026,7 +2030,7 @@ html.big .gear { min-width: 34px; }
     if (laters.length) {
       app.appendChild(h('h2', { class: 'sec' }, t('laterTitle')));
       var lul = h('ul', { class: 'list' });
-      laters.forEach(function (it) { lul.appendChild(itemRow(it, { edit: true, remove: true })); });
+      laters.forEach(function (it) { lul.appendChild(itemRow(it, { open: true, edit: true, remove: true })); });
       app.appendChild(lul);
     }
     if (state.items.length) app.appendChild(h('p', { class: 'note', text: t('delNote') }));
