@@ -577,7 +577,7 @@ html.big .gear { min-width: 34px; }
     ideasTitle: 'תכנון והצעות', ideasSub: 'מחפשים, בוחרים מההצעות ומתכננים לכל יום.', 
     sGoSearch: 'חיפוש', sGoogle: 'חיפוש בגוגל', sToday: 'להיום', sDays: 'לימים אחרים', sSeePlan: 'לתכנון', sForYou: 'לפי מה שאהבת', sAlso: 'לחפש גם ב:', sGoogleNews: 'חדשות', sAll: 'הכול', sWeb: 'אתרים', sVideos: 'סרטונים', sShow: 'להציג:', sResultsFor: 'תוצאות עבור "{0}"', sSearching: 'מחפשים…',
     sNoResults: 'לא נמצאו תוצאות. אפשר לנסות ניסוח אחר או סוג תוכן נוסף.',
-    sSugFor: 'הצעות עבור "{0}"', sSugAll: 'הצעות מהרשימה', sPickTopic: 'בוחרים נושא כדי לראות גם תוצאות חיפוש עבורו.',
+    sSugFor: 'הצעות עבור "{0}"', sSugAll: 'הצעות מהרשימה', sPickTopic: 'כותבים מה לחפש, או נוגעים בתיבת החיפוש כדי לבחור אחד הנושאים שלך.',
     sOffline: 'אין חיבור לאינטרנט כרגע. כדאי לנסות שוב בעוד רגע.',
     mgFilters: 'שפות וסוגי תוכן', mgClose: 'סגירה', sMore: 'להציג עוד', sNoMore: 'אין עוד תוצאות לחיפוש הזה.', lEmpty: 'עדיין ריקה. לוחצים 👍 על הצעה, או מוסיפים פריט ידנית.', sRecommended: 'מומלץ',
     tHint: 'התכוונת ל"{0}"?', tHintYes: 'כן, "{0}"', tHintNo: 'להשאיר "{0}"',
@@ -595,7 +595,7 @@ html.big .gear { min-width: 34px; }
     ideasTitle: 'Plan et idées', ideasSub: 'Cherchez, choisissez parmi les idées et planifiez chaque jour.', 
     sGoSearch: 'Rechercher', sGoogle: 'Chercher sur Google', sToday: 'Pour aujourd’hui', sDays: 'Autres jours', sSeePlan: 'Voir le plan', sForYou: 'D’après vos goûts', sAlso: 'Chercher aussi sur :', sGoogleNews: 'Actualités', sAll: 'Tout', sWeb: 'Sites web', sVideos: 'Vidéos', sShow: 'Afficher :', sResultsFor: 'Résultats pour « {0} »', sSearching: 'Recherche…',
     sNoResults: 'Aucun résultat. Essayez une autre formulation ou un autre type de contenu.',
-    sSugFor: 'Idées pour « {0} »', sSugAll: 'Idées de la liste', sPickTopic: 'Choisissez un sujet pour voir aussi des résultats de recherche.',
+    sSugFor: 'Idées pour « {0} »', sSugAll: 'Idées de la liste', sPickTopic: 'Tapez ce que vous cherchez, ou touchez le champ de recherche pour choisir un de vos sujets.',
     sOffline: 'Pas de connexion Internet pour le moment. Réessayez dans un instant.',
     mgFilters: 'Langues et types de contenu', mgClose: 'Fermer', sMore: 'Afficher plus', sNoMore: 'Il n’y a pas d’autres résultats pour cette recherche.', lEmpty: 'Encore vide. Appuyez sur 👍 sous une idée, ou ajoutez un élément à la main.', sRecommended: 'Recommandé',
     tHint: 'Vouliez-vous dire « {0} » ?', tHintYes: 'Oui, « {0} »', tHintNo: 'Garder « {0} »',
@@ -613,7 +613,7 @@ html.big .gear { min-width: 34px; }
     ideasTitle: 'Plan & ideas', ideasSub: 'Search, pick from the ideas and plan each day.', 
     sGoSearch: 'Search', sGoogle: 'Search on Google', sToday: 'For today', sDays: 'Other days', sSeePlan: 'See plan', sForYou: 'Based on what you liked', sAlso: 'Also search on:', sGoogleNews: 'News', sAll: 'All', sWeb: 'Websites', sVideos: 'Videos', sShow: 'Show:', sResultsFor: 'Results for “{0}”', sSearching: 'Searching…',
     sNoResults: 'No results. Try another wording or another content type.',
-    sSugFor: 'Ideas for “{0}”', sSugAll: 'Ideas from the list', sPickTopic: 'Pick a topic to also see search results for it.',
+    sSugFor: 'Ideas for “{0}”', sSugAll: 'Ideas from the list', sPickTopic: 'Type what you’re looking for, or tap the search box to pick one of your topics.',
     sOffline: 'No internet connection right now. Try again in a moment.',
     mgFilters: 'Languages and content types', mgClose: 'Close', sMore: 'Show more', sNoMore: 'No more results for this search.', lEmpty: 'Still empty. Tap 👍 on an idea, or add an item by hand.', sRecommended: 'Recommended',
     tHint: 'Did you mean “{0}”?', tHintYes: 'Yes, “{0}”', tHintNo: 'Keep “{0}”',
@@ -1365,7 +1365,7 @@ html.big .gear { min-width: 34px; }
     }
     loadPicks();
     box.appendChild(h('h2', { text: t('pkTitle') }));
-    box.appendChild(h('div', { class: 'meta', text: t('pkFrom', tp.name) }));
+    box.appendChild(h('div', { class: 'meta', text: t('pkFrom', picks.learnFree && picks.open.learn ? picks.learnFree : tp.name) }));
     if (picks.status === 'loading') box.appendChild(h('p', { class: 'status', style: 'margin:0', text: t('pkLoading') }));
     // two groups, closed until opened: book summaries and lectures, and the other suggestions
     var learnOnes = picks.learnItems || [];
@@ -2966,13 +2966,7 @@ html.big .gear { min-width: 34px; }
   function refresh() { if (sr.q && sr.status !== 'idle') { srQuiet = true; runSearch(sr.q, sr.topic); } else render(); }
 
   function viewIdeas(app) {
-    // first visit with topics: pick the first topic and fetch its ideas right away
-    if (!autoDone && state.topics.length && !sug.topics.length) {
-      autoDone = true;
-      var first = state.topics[0];
-      sug.topics = [first.id];
-      setTimeout(function () { srQuiet = true; runSearch(first.name, first.name); }, 0);
-    }
+    // the search field starts empty: a topic is chosen from the list under the field, or anything is typed
     app.appendChild(h('header', { class: 'head' }, h('h1', { text: t('ideasTitle') }), h('p', { text: t('ideasSub') })));
 
     // ---- search: one field for anything. Tapping it lists my topics and past searches, matching what is typed.
