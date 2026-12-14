@@ -288,6 +288,9 @@ html.big .gear { min-width: 34px; }
 .pk-group { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); color: var(--ink); font: inherit; font-weight: 700; font-size: 17px; text-align: start; }
 .pk-group[aria-expanded=true] { border-color: var(--accent); }
 .pk-group .pk-arrow { color: var(--accent); }
+.lrn-search input { min-height: 44px; }
+.lrn-search .btn { width: 46px; min-width: 46px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.lrn-search .btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
 .pk-group + .pick-row { border-top: 0; padding-top: 4px; }
 /* a title in another language keeps its own word order ("10 OBJETS…", not "OBJETS… 10"), aligned like the screen */
 .title, .sg .name, .pick-row .txt b { unicode-bidi: plaintext; }
@@ -373,7 +376,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'היום', tab_plan: 'תכנון', tab_suggest: 'הצעות', tab_topics: 'נושאים',
       dayHeader: 'יום {0}', today: 'היום',
       k_article: 'מאמר', k_video: 'סרטון', k_movie: 'סרט', k_podcast: 'פודקאסט', k_show: 'תוכנית', k_idea: 'רעיון לכתיבה', k_other: 'אחר',
-      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkLearn: '🎓 סיכומים קצרים והרצאות TED', pkLangIn: 'בשפה:', pkNoLearn: 'לא נמצאו סיכומים קצרים בשפה הזו. אפשר לנסות שפה אחרת.', pkTrans: 'מחפשים: {0}', pkMine: '✨ הצעות מותאמות לך', tmOpen: '⏱ זמן לרשותי', kp_learn: '🎓 סיכומים קצרים', kLearn: '🎓 סיכום / TED',
+      kp_video: 'סרטונים', kp_movie: 'סרטים', kp_podcast: 'פודקאסטים', kp_show: 'תוכניות', kp_article: 'מאמרים', pkLearn: '🎓 סיכומים קצרים והרצאות TED', pkLangIn: 'שפות:', pkNoLearn: 'לא נמצאו סיכומים קצרים. אפשר להוסיף שפה, או לנסות ב״הצעות אחרות״.', pkTrans: 'מחפשים: {0}', pkMine: '✨ הצעות מותאמות לך', tmOpen: '⏱ זמן לרשותי', kp_learn: '🎓 סיכומים קצרים', kLearn: '🎓 סיכום / TED',
       open: 'פתיחה', markDone: 'סימון כבוצע', markAria: 'סימון כבוצע', unmarkAria: 'ביטול סימון',
       emptyAllTitle: 'עוד לא תכננת תוכן',
       emptyAllText: 'מוסיפים נושאים, ואז פריטים לכל יום: מאמר, סרטון, פודקאסט או רעיון לכתיבה. כאן יופיע רק מה שתכננת להיום.',
@@ -438,7 +441,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Aujourd’hui', tab_plan: 'Plan', tab_suggest: 'Idées', tab_topics: 'Sujets',
       dayHeader: '{0}', today: 'Aujourd’hui',
       k_article: 'Article', k_video: 'Vidéo', k_movie: 'Film', k_podcast: 'Podcast', k_show: 'Émission', k_idea: 'Idée d’écriture', k_other: 'Autre',
-      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkLearn: '🎓 Résumés courts et conférences TED', pkLangIn: 'En :', pkNoLearn: 'Pas de résumé court dans cette langue. Essayez-en une autre.', pkTrans: 'Recherche : {0}', pkMine: '✨ Suggestions pour vous', tmOpen: '⏱ Mon temps disponible', kp_learn: '🎓 Résumés courts', kLearn: '🎓 résumé / TED',
+      kp_video: 'Vidéos', kp_movie: 'Films', kp_podcast: 'Podcasts', kp_show: 'Émissions', kp_article: 'Articles', pkLearn: '🎓 Résumés courts et conférences TED', pkLangIn: 'Langues :', pkNoLearn: 'Pas de résumé court trouvé. Ajoutez une langue, ou essayez « D’autres idées ».', pkTrans: 'Recherche : {0}', pkMine: '✨ Suggestions pour vous', tmOpen: '⏱ Mon temps disponible', kp_learn: '🎓 Résumés courts', kLearn: '🎓 résumé / TED',
       open: 'Ouvrir', markDone: 'Marquer comme fait', markAria: 'Marquer comme fait', unmarkAria: 'Décocher',
       emptyAllTitle: 'Rien de prévu pour l’instant',
       emptyAllText: 'Ajoutez des sujets, puis des éléments pour chaque jour : article, vidéo, podcast ou idée d’écriture. Cet écran n’affiche que ce que vous avez prévu pour aujourd’hui.',
@@ -503,7 +506,7 @@ html.big .gear { min-width: 34px; }
       tab_today: 'Today', tab_plan: 'Plan', tab_suggest: 'Ideas', tab_topics: 'Topics',
       dayHeader: '{0}', today: 'Today',
       k_article: 'Article', k_video: 'Video', k_movie: 'Movie', k_podcast: 'Podcast', k_show: 'Program', k_idea: 'Writing idea', k_other: 'Other',
-      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkLearn: '🎓 Short summaries and TED talks', pkLangIn: 'In:', pkNoLearn: 'No short summaries in this language. Try another one.', pkTrans: 'Searching: {0}', pkMine: '✨ Suggestions for you', tmOpen: '⏱ Time I have', kp_learn: '🎓 Short summaries', kLearn: '🎓 summary / TED',
+      kp_video: 'Videos', kp_movie: 'Movies', kp_podcast: 'Podcasts', kp_show: 'Programs', kp_article: 'Articles', pkLearn: '🎓 Short summaries and TED talks', pkLangIn: 'Languages:', pkNoLearn: 'No short summaries found. Add a language, or try “Other ideas”.', pkTrans: 'Searching: {0}', pkMine: '✨ Suggestions for you', tmOpen: '⏱ Time I have', kp_learn: '🎓 Short summaries', kLearn: '🎓 summary / TED',
       open: 'Open', markDone: 'Mark as done', markAria: 'Mark as done', unmarkAria: 'Unmark',
       emptyAllTitle: 'Nothing planned yet',
       emptyAllText: 'Add topics, then items for each day: an article, a video, a podcast or a writing idea. This screen shows only what you planned for today.',
@@ -574,7 +577,7 @@ html.big .gear { min-width: 34px; }
     ideasTitle: 'תכנון והצעות', ideasSub: 'מחפשים, בוחרים מההצעות ומתכננים לכל יום.', 
     sGoSearch: 'חיפוש', sGoogle: 'חיפוש בגוגל', sToday: 'להיום', sDays: 'לימים אחרים', sSeePlan: 'לתכנון', sForYou: 'לפי מה שאהבת', sAlso: 'לחפש גם ב:', sGoogleNews: 'חדשות', sAll: 'הכול', sWeb: 'אתרים', sVideos: 'סרטונים', sShow: 'להציג:', sResultsFor: 'תוצאות עבור "{0}"', sSearching: 'מחפשים…',
     sNoResults: 'לא נמצאו תוצאות. אפשר לנסות ניסוח אחר או סוג תוכן נוסף.',
-    sSugFor: 'הצעות עבור "{0}"', sSugAll: 'הצעות מהרשימה', sPickTopic: 'בוחרים נושא כדי לראות גם תוצאות חיפוש עבורו.',
+    sSugFor: 'הצעות עבור "{0}"', sSugAll: 'הצעות מהרשימה', sPickTopic: 'כותבים מה לחפש, או נוגעים בתיבת החיפוש כדי לבחור אחד הנושאים שלך.',
     sOffline: 'אין חיבור לאינטרנט כרגע. כדאי לנסות שוב בעוד רגע.',
     mgFilters: 'שפות וסוגי תוכן', mgClose: 'סגירה', sMore: 'להציג עוד', sNoMore: 'אין עוד תוצאות לחיפוש הזה.', lEmpty: 'עדיין ריקה. לוחצים 👍 על הצעה, או מוסיפים פריט ידנית.', sRecommended: 'מומלץ',
     tHint: 'התכוונת ל"{0}"?', tHintYes: 'כן, "{0}"', tHintNo: 'להשאיר "{0}"',
@@ -592,7 +595,7 @@ html.big .gear { min-width: 34px; }
     ideasTitle: 'Plan et idées', ideasSub: 'Cherchez, choisissez parmi les idées et planifiez chaque jour.', 
     sGoSearch: 'Rechercher', sGoogle: 'Chercher sur Google', sToday: 'Pour aujourd’hui', sDays: 'Autres jours', sSeePlan: 'Voir le plan', sForYou: 'D’après vos goûts', sAlso: 'Chercher aussi sur :', sGoogleNews: 'Actualités', sAll: 'Tout', sWeb: 'Sites web', sVideos: 'Vidéos', sShow: 'Afficher :', sResultsFor: 'Résultats pour « {0} »', sSearching: 'Recherche…',
     sNoResults: 'Aucun résultat. Essayez une autre formulation ou un autre type de contenu.',
-    sSugFor: 'Idées pour « {0} »', sSugAll: 'Idées de la liste', sPickTopic: 'Choisissez un sujet pour voir aussi des résultats de recherche.',
+    sSugFor: 'Idées pour « {0} »', sSugAll: 'Idées de la liste', sPickTopic: 'Tapez ce que vous cherchez, ou touchez le champ de recherche pour choisir un de vos sujets.',
     sOffline: 'Pas de connexion Internet pour le moment. Réessayez dans un instant.',
     mgFilters: 'Langues et types de contenu', mgClose: 'Fermer', sMore: 'Afficher plus', sNoMore: 'Il n’y a pas d’autres résultats pour cette recherche.', lEmpty: 'Encore vide. Appuyez sur 👍 sous une idée, ou ajoutez un élément à la main.', sRecommended: 'Recommandé',
     tHint: 'Vouliez-vous dire « {0} » ?', tHintYes: 'Oui, « {0} »', tHintNo: 'Garder « {0} »',
@@ -610,7 +613,7 @@ html.big .gear { min-width: 34px; }
     ideasTitle: 'Plan & ideas', ideasSub: 'Search, pick from the ideas and plan each day.', 
     sGoSearch: 'Search', sGoogle: 'Search on Google', sToday: 'For today', sDays: 'Other days', sSeePlan: 'See plan', sForYou: 'Based on what you liked', sAlso: 'Also search on:', sGoogleNews: 'News', sAll: 'All', sWeb: 'Websites', sVideos: 'Videos', sShow: 'Show:', sResultsFor: 'Results for “{0}”', sSearching: 'Searching…',
     sNoResults: 'No results. Try another wording or another content type.',
-    sSugFor: 'Ideas for “{0}”', sSugAll: 'Ideas from the list', sPickTopic: 'Pick a topic to also see search results for it.',
+    sSugFor: 'Ideas for “{0}”', sSugAll: 'Ideas from the list', sPickTopic: 'Type what you’re looking for, or tap the search box to pick one of your topics.',
     sOffline: 'No internet connection right now. Try again in a moment.',
     mgFilters: 'Languages and content types', mgClose: 'Close', sMore: 'Show more', sNoMore: 'No more results for this search.', lEmpty: 'Still empty. Tap 👍 on an idea, or add an item by hand.', sRecommended: 'Recommended',
     tHint: 'Did you mean “{0}”?', tHintYes: 'Yes, “{0}”', tHintNo: 'Keep “{0}”',
@@ -650,7 +653,7 @@ html.big .gear { min-width: 34px; }
     hAllTopics: 'כל הנושאים',
     lTopicSel: 'נושא:', lNewShort: '+ רשימה', lManual: '+ הוספה ידנית', lManualTitle: 'הוספה ידנית', surprise: '🎲 הפתעה',
     tdAdd: '+ להיום', tdAdded: '✓ נוסף להיום', coYesterday: 'לא הספקת אתמול', coLater: 'שמרת לאחר כך', coDrop: 'להסיר', coMore: 'עוד {0}', coLess: 'פחות',
-    sgTopics: 'הנושאים שלי', sgPast: 'חיפושים קודמים', nxBtn: '🔎 יש המשך?', dtEdited: 'עודכן {0}', sbClear: 'ניקוי', tpRename: 'שינוי שם', srFound: '✓ נמצאו {0} תוצאות', srFound1: '✓ נמצאה תוצאה אחת', srSee: 'לתוצאות ↓', srNone: 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת.', fltBtn: 'סינון', sgNone: 'אין נושא כזה עדיין. לחיצה על "חיפוש" תחפש אותו.',
+    sgTopics: 'הנושאים שלי', sgPast: 'חיפושים קודמים', nxBtn: '🔎 יש המשך?', dtEdited: 'עודכן {0}', sbClear: 'ניקוי', lrnPh: 'סיכומים על…', lrnBack: 'חזרה לנושא היום', tpRename: 'שינוי שם', srFound: '✓ נמצאו {0} תוצאות', srFound1: '✓ נמצאה תוצאה אחת', srSee: 'לתוצאות ↓', srNone: 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת.', fltBtn: 'סינון', sgNone: 'אין נושא כזה עדיין. לחיצה על "חיפוש" תחפש אותו.',
     mvWhere: '📺 איפה לצפות',
     upNew: '✨ יש גרסה חדשה של האפליקציה', upNow: 'לעדכון עכשיו', upCheck: '🔄 בדיקת עדכונים', upLatest: 'יש לך את הגרסה האחרונה.', upChecking: 'בודקים…', upVer: 'גרסה {0}',
     tDelTp: 'למחוק את "{0}"?', 
@@ -695,7 +698,7 @@ html.big .gear { min-width: 34px; }
     hAllTopics: 'Tous les sujets',
     lTopicSel: 'Sujet :', lNewShort: '+ Liste', lManual: '+ Ajout manuel', lManualTitle: 'Ajout manuel', surprise: '🎲 Surprenez-moi',
     tdAdd: '+ Aujourd’hui', tdAdded: '✓ Ajouté à aujourd’hui', coYesterday: 'Pas eu le temps hier', coLater: 'Gardé pour plus tard', coDrop: 'Retirer', coMore: '{0} de plus', coLess: 'Moins',
-    sgTopics: 'Mes sujets', sgPast: 'Recherches précédentes', nxBtn: '🔎 Une suite ?', dtEdited: 'mis à jour {0}', sbClear: 'Effacer', tpRename: 'Renommer', srFound: '✓ {0} résultats', srFound1: '✓ Un résultat', srSee: 'Voir ↓', srNone: 'Aucun résultat. Essayez un autre mot.', fltBtn: 'Filtres', sgNone: 'Pas encore de sujet de ce nom. « Rechercher » le cherchera.',
+    sgTopics: 'Mes sujets', sgPast: 'Recherches précédentes', nxBtn: '🔎 Une suite ?', dtEdited: 'mis à jour {0}', sbClear: 'Effacer', lrnPh: 'Des résumés sur…', lrnBack: 'Revenir au sujet du jour', tpRename: 'Renommer', srFound: '✓ {0} résultats', srFound1: '✓ Un résultat', srSee: 'Voir ↓', srNone: 'Aucun résultat. Essayez un autre mot.', fltBtn: 'Filtres', sgNone: 'Pas encore de sujet de ce nom. « Rechercher » le cherchera.',
     mvWhere: '📺 Où le regarder',
     upNew: '✨ Une nouvelle version est disponible', upNow: 'Mettre à jour', upCheck: '🔄 Vérifier les mises à jour', upLatest: 'Vous avez la dernière version.', upChecking: 'Vérification…', upVer: 'Version {0}',
     tDelTp: 'Supprimer « {0} » ?', 
@@ -740,7 +743,7 @@ html.big .gear { min-width: 34px; }
     hAllTopics: 'All topics',
     lTopicSel: 'Topic:', lNewShort: '+ List', lManual: '+ Add by hand', lManualTitle: 'Add by hand', surprise: '🎲 Surprise me',
     tdAdd: '+ Today', tdAdded: '✓ Added to today', coYesterday: 'Didn’t get to it yesterday', coLater: 'Saved for later', coDrop: 'Remove', coMore: '{0} more', coLess: 'Less',
-    sgTopics: 'My topics', sgPast: 'Past searches', nxBtn: '🔎 Is there more?', dtEdited: 'updated {0}', sbClear: 'Clear', tpRename: 'Rename', srFound: '✓ {0} results', srFound1: '✓ One result', srSee: 'See them ↓', srNone: 'No results. Try another word.', fltBtn: 'Filters', sgNone: 'No topic with that name yet. “Search” will look for it.',
+    sgTopics: 'My topics', sgPast: 'Past searches', nxBtn: '🔎 Is there more?', dtEdited: 'updated {0}', sbClear: 'Clear', lrnPh: 'Summaries about…', lrnBack: 'Back to today’s topic', tpRename: 'Rename', srFound: '✓ {0} results', srFound1: '✓ One result', srSee: 'See them ↓', srNone: 'No results. Try another word.', fltBtn: 'Filters', sgNone: 'No topic with that name yet. “Search” will look for it.',
     mvWhere: '📺 Where to watch',
     upNew: '✨ A new version of the app is ready', upNow: 'Update now', upCheck: '🔄 Check for updates', upLatest: 'You have the latest version.', upChecking: 'Checking…', upVer: 'Version {0}',
     tDelTp: 'Delete “{0}”?', 
@@ -810,7 +813,7 @@ html.big .gear { min-width: 34px; }
         topicsOpen: typeof p.topicsOpen === 'boolean' ? p.topicsOpen : null,
         lists: Array.isArray(p.lists) ? p.lists : [],
         theme: p.theme === 'light' || p.theme === 'dark' ? p.theme : 'auto',
-        big: !!p.big, safe: p.safe !== false, toured: !!p.toured, recapSeen: p.recapSeen || '', nope: Array.isArray(p.nope) ? p.nope : [], since: +p.since || Date.now(), tipShareOff: !!p.tipShareOff, learnLang: LANGS[p.learnLang] ? p.learnLang : '', lastBackup: +p.lastBackup || 0, bkNagAt: +p.bkNagAt || 0
+        big: !!p.big, safe: p.safe !== false, toured: !!p.toured, recapSeen: p.recapSeen || '', nope: Array.isArray(p.nope) ? p.nope : [], since: +p.since || Date.now(), tipShareOff: !!p.tipShareOff, learnLangs: Array.isArray(p.learnLangs) ? p.learnLangs : (LANGS[p.learnLang] ? [p.learnLang] : []), lastBackup: +p.lastBackup || 0, bkNagAt: +p.bkNagAt || 0
       };
     } catch (e) { return def; }
   }
@@ -1268,7 +1271,7 @@ html.big .gear { min-width: 34px; }
     if (!tp) return;
     var key = dateKey(new Date()) + '|' + tp.id;
     if (picks.key === key) return;
-    picks = { key: key, status: 'loading', items: [], shift: picks.shift, topic: tp.name, open: picks.open || {} };
+    picks = { key: key, status: 'loading', items: [], shift: picks.shift, topic: tp.name, open: picks.open || {}, learnFree: picks.learnFree || '' };
     var q = tp.name, lang = /[\u0590-\u05FF]/.test(q) ? 'he' : (state.langs[0] || 'en');
     function safe(pr) { return pr.then(function (x) { return x || []; }, function () { return []; }); }
     loadLearn(tp);
@@ -1303,34 +1306,52 @@ html.big .gear { min-width: 34px; }
     if (lang === 'fr') return fr;
     return !fr || /\s(the|and|of|how|why|your|you|to|book|summary)\s/.test(x);
   }
-  function learnLang(tp) { return state.learnLang || langOf(tp.name); }
-  function loadLearn(tp) {
-    var lang = learnLang(tp), key = picks.key + '|' + lang;
-    if (picks.learnKey === key) return;
-    picks.learnKey = key; picks.learnStatus = 'loading'; picks.learnItems = []; picks.learnQ = '';
-    function safe(pr) { return Promise.resolve(pr).then(function (x) { return x || []; }, function () { return []; }); }
+  // the languages of the summaries: several can be chosen; by default the content languages, else the topic's own
+  function learnLangs(tp) {
+    var l = (state.learnLangs || []).filter(function (k) { return LANGS[k]; });
+    if (!l.length) l = state.langs.filter(function (k) { return LANGS[k]; });
+    if (!l.length) l = [langOf(tp.name)];
+    return Object.keys(LANGS).filter(function (k) { return l.indexOf(k) !== -1; });
+  }
+  // what to look for in one language: the topic itself when it is in that language; else its exact translation;
+  // else its general field (by whole keywords only); none when there is nothing in that language to look for
+  function learnQuery(tp, lang) {
     var n = String(tp.name || '').toLowerCase();
     var cats = Object.keys(CAT_KW).filter(function (k) { return CAT_KW[k].some(function (w) { return n.indexOf(w) !== -1; }); });
     var field = cats.length ? String(LIB_CATS[cats[0]][lang]).split(/,|\s(?:et|and)\s|\sו/)[0].trim() : '';
-    var job = inLang(tp.name, lang) ? Promise.resolve(tp.name) : translateTopic(tp.name, lang).then(function (x) { return x !== tp.name ? x : (field || tp.name); });
-    job.then(function (q) {
+    if (inLang(tp.name, lang)) return Promise.resolve(tp.name);
+    return translateTopic(tp.name, lang).then(function (x) { return x !== tp.name ? x : field; }, function () { return field; });
+  }
+  function loadLearn(tp) {
+    // a subject typed in the summaries' own search takes the place of the day's topic
+    if (picks.learnFree) tp = { id: 'free', name: picks.learnFree };
+    var langs = learnLangs(tp), key = picks.key + '|' + langs.join(',') + '|' + (picks.learnFree || '');
+    if (picks.learnKey === key) return;
+    picks.learnKey = key; picks.learnStatus = 'loading'; picks.learnItems = []; picks.learnQ = '';
+    function safe(pr) { return Promise.resolve(pr).then(function (x) { return x || []; }, function () { return []; }); }
+    var turn = Math.floor(Date.now() / 86400000 / Math.max(1, state.topics.length));
+    Promise.all(langs.map(function (lang) {
+      return learnQuery(tp, lang).then(function (q) {
+        if (!q) return { lang: lang, q: '', items: [] };
+        return Promise.all(learnJobs(q, 0, lang).map(safe)).then(function (rs) {
+          var sk = seenKeys();
+          var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk) && inLang(x.title, lang); }); });
+          // each time, from another place in the results, so it isn't the same ones
+          lists = lists.map(function (l) { var k = l.length > 4 ? (turn * 2) % l.length : 0; return l.slice(k).concat(l.slice(0, k)); });
+          var seenU = {}, out = [];
+          for (var i = 0; i < 4; i++) lists.forEach(function (l) { var r = l[i]; if (r && !seenU[r.url]) { seenU[r.url] = 1; r.lang = lang; out.push(r); } });
+          return { lang: lang, q: q, items: out };
+        });
+      }, function () { return { lang: lang, q: '', items: [] }; });
+    })).then(function (per) {
       if (picks.learnKey !== key) return;
-      picks.learnQ = q;
-      var LJ = learnJobs(q, 0, lang);
-      return Promise.all(LJ.map(safe)).then(function (rs) {
-        if (picks.learnKey !== key) return;
-        // up to four: a summary, a podcast summary, a talk, in turn
-        var sk = seenKeys();
-        var lists = [rs[0] || [], rs[2] || [], rs[1] || []].map(function (l) { return l.filter(function (x) { return !unsafe(x) && !isNope(x) && !isSeen(x, sk) && inLang(x.title, lang); }); });
-        var seenU = {}, out = [];
-        // each time, from another place in the results, so it isn't the same four
-        var turn = Math.floor(Date.now() / 86400000 / Math.max(1, state.topics.length));
-        lists = lists.map(function (l) { var k = l.length > 4 ? (turn * 2) % l.length : 0; return l.slice(k).concat(l.slice(0, k)); });
-        for (var i = 0; i < 4; i++) lists.forEach(function (l) { var r = l[i]; if (r && !seenU[r.url] && out.length < 4) { seenU[r.url] = 1; out.push(r); } });
-        out.forEach(function (r) { r.direct = !!r.url; r.site = r.site || r.url || ''; r.days = [new Date().getDay()]; r.added = ''; });
-        picks.learnItems = out; picks.learnStatus = 'done';
-        if (view === 'today') render();
-      });
+      // taken in turn from each language, six at most (four with a single language)
+      var max = per.length > 1 ? 6 : 4, out = [], seenU = {};
+      for (var i = 0; out.length < max && i < 8; i++) per.forEach(function (x) { var r = x.items[i]; if (r && !seenU[r.url] && out.length < max) { seenU[r.url] = 1; out.push(r); } });
+      out.forEach(function (r) { r.direct = !!r.url; r.site = r.site || r.url || ''; r.days = [new Date().getDay()]; r.added = ''; });
+      picks.learnQ = per.filter(function (x) { return x.q; }).map(function (x) { return x.q; }).filter(function (q, i, a) { return a.indexOf(q) === i; }).join(' · ');
+      picks.learnItems = out; picks.learnStatus = 'done';
+      if (view === 'today') render();
     });
   }
   function picksCard() {
@@ -1344,7 +1365,7 @@ html.big .gear { min-width: 34px; }
     }
     loadPicks();
     box.appendChild(h('h2', { text: t('pkTitle') }));
-    box.appendChild(h('div', { class: 'meta', text: t('pkFrom', tp.name) }));
+    box.appendChild(h('div', { class: 'meta', text: t('pkFrom', picks.learnFree && picks.open.learn ? picks.learnFree : tp.name) }));
     if (picks.status === 'loading') box.appendChild(h('p', { class: 'status', style: 'margin:0', text: t('pkLoading') }));
     // two groups, closed until opened: book summaries and lectures, and the other suggestions
     var learnOnes = picks.learnItems || [];
@@ -1359,11 +1380,20 @@ html.big .gear { min-width: 34px; }
       if (!open) return;
       if (isLearn) {
         // the language of the summaries; the topic's name is looked up in that language
-        var cur = learnLang(tp), lc = h('div', { class: 'chips', style: 'align-items:center' }, h('span', { class: 'meta', text: t('pkLangIn') }));
+        // one or several languages; at least one stays chosen
+        var cur = learnLangs(tp), lc = h('div', { class: 'chips', style: 'align-items:center' }, h('span', { class: 'meta', text: t('pkLangIn') }));
         Object.keys(LANGS).forEach(function (k) {
-          lc.appendChild(h('button', { type: 'button', class: 'chip small', 'aria-pressed': cur === k ? 'true' : 'false', onclick: function () { state.learnLang = k; save(); loadLearn(tp); render(); } }, LANGS[k]));
+          var on = cur.indexOf(k) !== -1;
+          lc.appendChild(h('button', { type: 'button', class: 'chip small', 'aria-pressed': on ? 'true' : 'false', onclick: function () {
+            var next = cur.slice(); if (on) { if (next.length > 1) next.splice(next.indexOf(k), 1); } else next.push(k);
+            state.learnLangs = next; save(); loadLearn(tp); render();
+          } }, LANGS[k]));
         });
         box.appendChild(lc);
+        var lin = h('input', { type: 'search', dir: 'auto', enterkeyhint: 'search', placeholder: t('lrnPh'), 'aria-label': t('lrnPh'), value: picks.learnFree || '' });
+        box.appendChild(h('form', { class: 'sb-row lrn-search', novalidate: true, onsubmit: function (e) { e.preventDefault(); picks.learnFree = norm(lin.value); loadLearn(tp); render(); } },
+          lin, h('button', { type: 'submit', class: 'btn solid', 'aria-label': t('sGoSearch') }, icon('<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'))));
+        if (picks.learnFree) box.appendChild(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn small', onclick: function () { picks.learnFree = ''; loadLearn(tp); render(); } }, '\u2715 ' + t('lrnBack'))));
         if (picks.learnQ) box.appendChild(h('div', { class: 'meta', text: t('pkTrans', picks.learnQ) }));
         if (picks.learnStatus === 'loading') box.appendChild(h('p', { class: 'status', style: 'margin:0', text: t('pkLoading') }));
         else if (!g[0].length) box.appendChild(h('p', { class: 'none-line', style: 'margin:0', text: t('pkNoLearn') }));
@@ -1377,7 +1407,7 @@ html.big .gear { min-width: 34px; }
       box.appendChild(h('div', { class: 'pick-row' },
         h('div', { class: 'pk-top' }, thumbOf(r),
           h('div', { class: 'txt' }, h('b', { text: r.title }),
-            h('small', { text: [(KIND_EMOJI[r.kind] || '✨') + ' ' + t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')), m ? '⏱ ' + fmtDur(m * 60) : '', r.date ? '📅 ' + r.date : ''].filter(Boolean).join(' · ') }))),
+            h('small', { text: [(KIND_EMOJI[r.kind] || '✨') + ' ' + t('k_' + (KIND_OK[r.kind] ? r.kind : 'other')), r.learn && LANGS[r.lang] ? LANGS[r.lang] : '', m ? '⏱ ' + fmtDur(m * 60) : '', r.date ? '📅 ' + r.date : ''].filter(Boolean).join(' · ') }))),
         h('div', { class: 'acts' },
         h('a', { class: 'btn small', href: url, target: '_blank', rel: 'noopener noreferrer', onclick: function () {
           logHistory({ title: r.title, url: url, kind: r.kind, lang: r.lang, mins: m }, 'open', tp.name);
@@ -2925,7 +2955,7 @@ html.big .gear { min-width: 34px; }
     var full = String(r.creator && !r.direct ? r.title + ' - ' + r.creator : r.title).toLowerCase();
     return !!(k[r.site] || k[r.url] || k[String(r.title).toLowerCase()] || k[full]);
   }
-  var libShift = 0;
+  var libShift = 0, libOpen = false;
   function srShown() {
     var shown = (sr.only ? sr.items.filter(ONLY[sr.only]) : sr.items).filter(function (r) { return r.justNoped || !isNope(r); });
     if (sug.maxMins) shown = shown.filter(function (r) { var m = minutesOf(r); return !m || m <= sug.maxMins; });
@@ -2936,13 +2966,7 @@ html.big .gear { min-width: 34px; }
   function refresh() { if (sr.q && sr.status !== 'idle') { srQuiet = true; runSearch(sr.q, sr.topic); } else render(); }
 
   function viewIdeas(app) {
-    // first visit with topics: pick the first topic and fetch its ideas right away
-    if (!autoDone && state.topics.length && !sug.topics.length) {
-      autoDone = true;
-      var first = state.topics[0];
-      sug.topics = [first.id];
-      setTimeout(function () { srQuiet = true; runSearch(first.name, first.name); }, 0);
-    }
+    // the search field starts empty: a topic is chosen from the list under the field, or anything is typed
     app.appendChild(h('header', { class: 'head' }, h('h1', { text: t('ideasTitle') }), h('p', { text: t('ideasSub') })));
 
     // ---- search: one field for anything. Tapping it lists my topics and past searches, matching what is typed.
@@ -3102,11 +3126,15 @@ html.big .gear { min-width: 34px; }
       }
     }
     if (builtin.length) {
-      app.appendChild(h('h2', { class: 'sec', style: 'font-size:22px', text: explicit ? t('sSugFor', cur.name) : t('sSugAll') }));
-      var bul = h('ul', { class: 'list' });
-      builtin.forEach(function (r) { bul.appendChild(cardFor(r)); });
-      app.appendChild(bul);
-      if (moreLib) app.appendChild(h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn small', onclick: function () { libShift++; render(); } }, t('pkOther'))));
+      // closed until opened, so the search results below show right away
+      app.appendChild(h('button', { type: 'button', class: 'pk-group', style: 'margin-top:18px', 'aria-expanded': libOpen ? 'true' : 'false', onclick: function () { libOpen = !libOpen; render(); } },
+        h('span', { text: '📚 ' + t('sSugAll') + (state.ui === 'he' ? '\u200F' : '') + ' (' + builtin.length + ')' }), h('span', { class: 'pk-arrow', 'aria-hidden': 'true', text: libOpen ? '\u25B4' : '\u25BE' })));
+      if (libOpen) {
+        var bul = h('ul', { class: 'list' });
+        builtin.forEach(function (r) { bul.appendChild(cardFor(r)); });
+        app.appendChild(bul);
+        if (moreLib) app.appendChild(h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn small', onclick: function () { libShift++; render(); } }, t('pkOther'))));
+      }
     }
     if (!explicit && sr.status === 'idle') app.appendChild(h('p', { class: 'none-line', style: 'margin-top:10px', text: t('sPickTopic') }));
 
