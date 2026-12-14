@@ -288,6 +288,9 @@ html.big .gear { min-width: 34px; }
 .pk-group { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); color: var(--ink); font: inherit; font-weight: 700; font-size: 17px; text-align: start; }
 .pk-group[aria-expanded=true] { border-color: var(--accent); }
 .pk-group .pk-arrow { color: var(--accent); }
+.lrn-search input { min-height: 44px; }
+.lrn-search .btn { width: 46px; min-width: 46px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.lrn-search .btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
 .pk-group + .pick-row { border-top: 0; padding-top: 4px; }
 /* a title in another language keeps its own word order ("10 OBJETS…", not "OBJETS… 10"), aligned like the screen */
 .title, .sg .name, .pick-row .txt b { unicode-bidi: plaintext; }
@@ -650,7 +653,7 @@ html.big .gear { min-width: 34px; }
     hAllTopics: 'כל הנושאים',
     lTopicSel: 'נושא:', lNewShort: '+ רשימה', lManual: '+ הוספה ידנית', lManualTitle: 'הוספה ידנית', surprise: '🎲 הפתעה',
     tdAdd: '+ להיום', tdAdded: '✓ נוסף להיום', coYesterday: 'לא הספקת אתמול', coLater: 'שמרת לאחר כך', coDrop: 'להסיר', coMore: 'עוד {0}', coLess: 'פחות',
-    sgTopics: 'הנושאים שלי', sgPast: 'חיפושים קודמים', nxBtn: '🔎 יש המשך?', dtEdited: 'עודכן {0}', sbClear: 'ניקוי', tpRename: 'שינוי שם', srFound: '✓ נמצאו {0} תוצאות', srFound1: '✓ נמצאה תוצאה אחת', srSee: 'לתוצאות ↓', srNone: 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת.', fltBtn: 'סינון', sgNone: 'אין נושא כזה עדיין. לחיצה על "חיפוש" תחפש אותו.',
+    sgTopics: 'הנושאים שלי', sgPast: 'חיפושים קודמים', nxBtn: '🔎 יש המשך?', dtEdited: 'עודכן {0}', sbClear: 'ניקוי', lrnPh: 'סיכומים על…', lrnBack: 'חזרה לנושא היום', tpRename: 'שינוי שם', srFound: '✓ נמצאו {0} תוצאות', srFound1: '✓ נמצאה תוצאה אחת', srSee: 'לתוצאות ↓', srNone: 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת.', fltBtn: 'סינון', sgNone: 'אין נושא כזה עדיין. לחיצה על "חיפוש" תחפש אותו.',
     mvWhere: '📺 איפה לצפות',
     upNew: '✨ יש גרסה חדשה של האפליקציה', upNow: 'לעדכון עכשיו', upCheck: '🔄 בדיקת עדכונים', upLatest: 'יש לך את הגרסה האחרונה.', upChecking: 'בודקים…', upVer: 'גרסה {0}',
     tDelTp: 'למחוק את "{0}"?', 
@@ -695,7 +698,7 @@ html.big .gear { min-width: 34px; }
     hAllTopics: 'Tous les sujets',
     lTopicSel: 'Sujet :', lNewShort: '+ Liste', lManual: '+ Ajout manuel', lManualTitle: 'Ajout manuel', surprise: '🎲 Surprenez-moi',
     tdAdd: '+ Aujourd’hui', tdAdded: '✓ Ajouté à aujourd’hui', coYesterday: 'Pas eu le temps hier', coLater: 'Gardé pour plus tard', coDrop: 'Retirer', coMore: '{0} de plus', coLess: 'Moins',
-    sgTopics: 'Mes sujets', sgPast: 'Recherches précédentes', nxBtn: '🔎 Une suite ?', dtEdited: 'mis à jour {0}', sbClear: 'Effacer', tpRename: 'Renommer', srFound: '✓ {0} résultats', srFound1: '✓ Un résultat', srSee: 'Voir ↓', srNone: 'Aucun résultat. Essayez un autre mot.', fltBtn: 'Filtres', sgNone: 'Pas encore de sujet de ce nom. « Rechercher » le cherchera.',
+    sgTopics: 'Mes sujets', sgPast: 'Recherches précédentes', nxBtn: '🔎 Une suite ?', dtEdited: 'mis à jour {0}', sbClear: 'Effacer', lrnPh: 'Des résumés sur…', lrnBack: 'Revenir au sujet du jour', tpRename: 'Renommer', srFound: '✓ {0} résultats', srFound1: '✓ Un résultat', srSee: 'Voir ↓', srNone: 'Aucun résultat. Essayez un autre mot.', fltBtn: 'Filtres', sgNone: 'Pas encore de sujet de ce nom. « Rechercher » le cherchera.',
     mvWhere: '📺 Où le regarder',
     upNew: '✨ Une nouvelle version est disponible', upNow: 'Mettre à jour', upCheck: '🔄 Vérifier les mises à jour', upLatest: 'Vous avez la dernière version.', upChecking: 'Vérification…', upVer: 'Version {0}',
     tDelTp: 'Supprimer « {0} » ?', 
@@ -740,7 +743,7 @@ html.big .gear { min-width: 34px; }
     hAllTopics: 'All topics',
     lTopicSel: 'Topic:', lNewShort: '+ List', lManual: '+ Add by hand', lManualTitle: 'Add by hand', surprise: '🎲 Surprise me',
     tdAdd: '+ Today', tdAdded: '✓ Added to today', coYesterday: 'Didn’t get to it yesterday', coLater: 'Saved for later', coDrop: 'Remove', coMore: '{0} more', coLess: 'Less',
-    sgTopics: 'My topics', sgPast: 'Past searches', nxBtn: '🔎 Is there more?', dtEdited: 'updated {0}', sbClear: 'Clear', tpRename: 'Rename', srFound: '✓ {0} results', srFound1: '✓ One result', srSee: 'See them ↓', srNone: 'No results. Try another word.', fltBtn: 'Filters', sgNone: 'No topic with that name yet. “Search” will look for it.',
+    sgTopics: 'My topics', sgPast: 'Past searches', nxBtn: '🔎 Is there more?', dtEdited: 'updated {0}', sbClear: 'Clear', lrnPh: 'Summaries about…', lrnBack: 'Back to today’s topic', tpRename: 'Rename', srFound: '✓ {0} results', srFound1: '✓ One result', srSee: 'See them ↓', srNone: 'No results. Try another word.', fltBtn: 'Filters', sgNone: 'No topic with that name yet. “Search” will look for it.',
     mvWhere: '📺 Where to watch',
     upNew: '✨ A new version of the app is ready', upNow: 'Update now', upCheck: '🔄 Check for updates', upLatest: 'You have the latest version.', upChecking: 'Checking…', upVer: 'Version {0}',
     tDelTp: 'Delete “{0}”?', 
@@ -1268,7 +1271,7 @@ html.big .gear { min-width: 34px; }
     if (!tp) return;
     var key = dateKey(new Date()) + '|' + tp.id;
     if (picks.key === key) return;
-    picks = { key: key, status: 'loading', items: [], shift: picks.shift, topic: tp.name, open: picks.open || {} };
+    picks = { key: key, status: 'loading', items: [], shift: picks.shift, topic: tp.name, open: picks.open || {}, learnFree: picks.learnFree || '' };
     var q = tp.name, lang = /[\u0590-\u05FF]/.test(q) ? 'he' : (state.langs[0] || 'en');
     function safe(pr) { return pr.then(function (x) { return x || []; }, function () { return []; }); }
     loadLearn(tp);
@@ -1320,7 +1323,9 @@ html.big .gear { min-width: 34px; }
     return translateTopic(tp.name, lang).then(function (x) { return x !== tp.name ? x : field; }, function () { return field; });
   }
   function loadLearn(tp) {
-    var langs = learnLangs(tp), key = picks.key + '|' + langs.join(',');
+    // a subject typed in the summaries' own search takes the place of the day's topic
+    if (picks.learnFree) tp = { id: 'free', name: picks.learnFree };
+    var langs = learnLangs(tp), key = picks.key + '|' + langs.join(',') + '|' + (picks.learnFree || '');
     if (picks.learnKey === key) return;
     picks.learnKey = key; picks.learnStatus = 'loading'; picks.learnItems = []; picks.learnQ = '';
     function safe(pr) { return Promise.resolve(pr).then(function (x) { return x || []; }, function () { return []; }); }
@@ -1385,6 +1390,10 @@ html.big .gear { min-width: 34px; }
           } }, LANGS[k]));
         });
         box.appendChild(lc);
+        var lin = h('input', { type: 'search', dir: 'auto', enterkeyhint: 'search', placeholder: t('lrnPh'), 'aria-label': t('lrnPh'), value: picks.learnFree || '' });
+        box.appendChild(h('form', { class: 'sb-row lrn-search', novalidate: true, onsubmit: function (e) { e.preventDefault(); picks.learnFree = norm(lin.value); loadLearn(tp); render(); } },
+          lin, h('button', { type: 'submit', class: 'btn solid', 'aria-label': t('sGoSearch') }, icon('<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'))));
+        if (picks.learnFree) box.appendChild(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn small', onclick: function () { picks.learnFree = ''; loadLearn(tp); render(); } }, '\u2715 ' + t('lrnBack'))));
         if (picks.learnQ) box.appendChild(h('div', { class: 'meta', text: t('pkTrans', picks.learnQ) }));
         if (picks.learnStatus === 'loading') box.appendChild(h('p', { class: 'status', style: 'margin:0', text: t('pkLoading') }));
         else if (!g[0].length) box.appendChild(h('p', { class: 'none-line', style: 'margin:0', text: t('pkNoLearn') }));
@@ -2946,7 +2955,7 @@ html.big .gear { min-width: 34px; }
     var full = String(r.creator && !r.direct ? r.title + ' - ' + r.creator : r.title).toLowerCase();
     return !!(k[r.site] || k[r.url] || k[String(r.title).toLowerCase()] || k[full]);
   }
-  var libShift = 0;
+  var libShift = 0, libOpen = false;
   function srShown() {
     var shown = (sr.only ? sr.items.filter(ONLY[sr.only]) : sr.items).filter(function (r) { return r.justNoped || !isNope(r); });
     if (sug.maxMins) shown = shown.filter(function (r) { var m = minutesOf(r); return !m || m <= sug.maxMins; });
@@ -3123,11 +3132,15 @@ html.big .gear { min-width: 34px; }
       }
     }
     if (builtin.length) {
-      app.appendChild(h('h2', { class: 'sec', style: 'font-size:22px', text: explicit ? t('sSugFor', cur.name) : t('sSugAll') }));
-      var bul = h('ul', { class: 'list' });
-      builtin.forEach(function (r) { bul.appendChild(cardFor(r)); });
-      app.appendChild(bul);
-      if (moreLib) app.appendChild(h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn small', onclick: function () { libShift++; render(); } }, t('pkOther'))));
+      // closed until opened, so the search results below show right away
+      app.appendChild(h('button', { type: 'button', class: 'pk-group', style: 'margin-top:18px', 'aria-expanded': libOpen ? 'true' : 'false', onclick: function () { libOpen = !libOpen; render(); } },
+        h('span', { text: '📚 ' + t('sSugAll') + (state.ui === 'he' ? '\u200F' : '') + ' (' + builtin.length + ')' }), h('span', { class: 'pk-arrow', 'aria-hidden': 'true', text: libOpen ? '\u25B4' : '\u25BE' })));
+      if (libOpen) {
+        var bul = h('ul', { class: 'list' });
+        builtin.forEach(function (r) { bul.appendChild(cardFor(r)); });
+        app.appendChild(bul);
+        if (moreLib) app.appendChild(h('div', { class: 'acts', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn small', onclick: function () { libShift++; render(); } }, t('pkOther'))));
+      }
     }
     if (!explicit && sr.status === 'idle') app.appendChild(h('p', { class: 'none-line', style: 'margin-top:10px', text: t('sPickTopic') }));
 
